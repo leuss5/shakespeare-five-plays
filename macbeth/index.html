@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Macbeth: a study page for the drama</title>
+<meta name="claude:search" content="A dark, candlelit study site for Shakespeare’s Macbeth. Tabs for each of the five acts, selectable character profiles, a line-by-line annotated extract (the Act 1 Scene 7 soliloquy), links to film scenes, spots for film stills and a memorable quote. Also called the Scottish Play.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600;800&display=swap">
+<style>
+:root{--bg:#100f0d;--panel:#1b1814;--line:#322d26;--cream:#f1ead8;--ink:#14110d;--red:#8f1519;--redb:#e0392f;--gold:#c9a45c;--mut:#a79f90;color-scheme:dark;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem);scroll-behavior:smooth;background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:300 1.0625rem/1.65 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.w{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+.serif,h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(16,15,13,.94);border-bottom:1px solid var(--line)}
+header.nav .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.25rem;padding-top:.7rem;padding-bottom:.7rem}
+.brand{font-size:.72rem;letter-spacing:.3em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.brand b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:0;font-size:1.5rem;color:var(--cream);text-transform:none;margin-left:.6rem}
+.links{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-left:auto;font-size:.95rem}
+.links a{color:var(--cream);text-decoration:none;padding:.2rem 0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{background:radial-gradient(ellipse at 60% 0,#5a1a19 0,#2b1311 40%,var(--bg) 80%);padding:4rem 0 3.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.72rem;letter-spacing:.25em;font-weight:600;text-transform:uppercase}
+.tags span{padding:.65rem .9rem;background:#000;color:var(--cream)}.tags span:first-child{background:var(--red)}
+.hero .q{font-size:2.4rem;font-style:italic;color:#d9d0bd;margin:1.4rem 0 .2rem;line-height:1.15}
+h1{font-size:clamp(5rem,22vw,10rem);line-height:.95;margin:0 0 1.5rem;letter-spacing:-.01em}
+.lead{font-size:1.35rem;max-width:44rem;line-height:1.5;margin:0 0 2rem}
+.btn{display:inline-block;border:1px solid var(--mut);color:var(--cream);background:none;border-radius:99px;padding:.8rem 1.4rem;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;margin:0 .5rem .6rem 0}
+.btn.fill{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));border-top:1px solid #5b3a2e;border-bottom:1px solid var(--line)}
+.strip div{padding:1.4rem 1.2rem;border-right:1px solid var(--line)}
+.eyebrow{font-size:.72rem;letter-spacing:.3em;font-weight:600;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.sec{padding:4.5rem 0 3rem;border-bottom:1px solid var(--line)}
+.sec>.w>.eyebrow{color:var(--redb);margin-bottom:.9rem}
+h2{font-size:clamp(2.8rem,9vw,4.6rem);line-height:1.02;margin:0 0 1.2rem}
+.intro{color:var(--mut);max-width:34rem;margin:0 0 2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+.tab{border:1px solid var(--mut);border-radius:99px;background:none;color:var(--cream);padding:.85rem 1.3rem;font:600 .75rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.tab span{font:400 1.2rem "Cormorant Garamond",Georgia,serif;letter-spacing:0;text-transform:none;margin-left:.5rem}
+.tab[aria-selected=true],.pick[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:1.4rem;padding:1.6rem}
+.card h3{font-size:2.6rem;line-height:1.1;margin:0}
+.where{float:right;color:var(--gold);font-size:.72rem;letter-spacing:.25em;font-weight:600;text-transform:uppercase;margin:.6rem 0 0 1rem}
+.pull{border-left:3px solid var(--red);padding-left:1rem;font-style:italic;font-size:1.25rem;margin:1rem 0}
+.act-list{background:var(--cream);color:var(--ink);border-radius:1.4rem;padding:1.6rem;margin-top:1rem}
+.act-list .eyebrow{color:#8a6a28}
+.act-list ol{list-style:none;margin:0;padding:0}
+.act-list li{display:flex;gap:1rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid #cfc6b0}
+.act-list li i{font:normal 1.2rem "Cormorant Garamond",Georgia,serif;color:var(--red);min-width:1.6rem}
+.why{background:#0d0b09;color:var(--cream);border-radius:1rem;padding:1.2rem;margin-top:1.4rem}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-bottom:1.5rem}
+.pick{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.2rem;color:var(--cream);cursor:pointer;font:300 .95rem Manrope,sans-serif}
+.pick b{display:block;font:400 1.7rem "Cormorant Garamond",Georgia,serif}
+.pick small{display:block;color:var(--mut);margin:.2rem 0 .8rem;font-size:.95rem}.pick[aria-pressed=true] small{color:#5d554a}
+.pick em{font-style:normal;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.tag{color:var(--gold);font-size:1.3rem;margin:.4rem 0 1rem}
+.ext{background:var(--cream);color:var(--ink);border-radius:1.4rem;padding:1.4rem 1rem;margin:1.5rem 0}
+.ext .eyebrow{color:#8a6a28;padding:0 .6rem}
+.ln{display:flex;gap:1rem;width:100%;text-align:left;background:none;border:0;border-radius:.6rem;padding:.35rem .6rem;color:inherit;font:400 1.3rem/1.4 "Cormorant Garamond",Georgia,serif;cursor:pointer}
+.ln i{font:normal 600 .8rem Manrope,sans-serif;color:#7a7365;min-width:1.6rem;text-align:right;padding-top:.45rem}
+.ln[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.ln.n::after{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--red);align-self:center;margin-left:auto;flex:none}
+.note{background:var(--red);border-radius:1.4rem;padding:1.6rem;margin-bottom:1rem}
+.note h3{font-size:2.3rem;margin:0 0 .8rem}.note .eyebrow{color:var(--cream)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.grid2 .card{padding:1.2rem}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.vid{display:block;color:inherit;text-decoration:none}
+.thumb{aspect-ratio:16/9;background:radial-gradient(circle at 50% 120%,#5a1a19,#1b1814 70%);border-radius:1rem 1rem 0 0;display:flex;align-items:center;justify-content:center}
+.thumb b{width:4rem;height:4rem;border-radius:50%;border:2px solid var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.4rem;padding-left:.2rem}
+.vid .card{border-radius:0 0 1rem 1rem;border-top:0}
+.vid h3{font-size:1.7rem;margin:0 0 .4rem}
+.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.slot{position:relative;display:block;aspect-ratio:4/3;background:var(--panel);border:1px dashed var(--mut);border-radius:1rem;overflow:hidden;cursor:pointer}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.slot span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;color:var(--mut)}
+.qcard{background:var(--cream);color:var(--ink);border-radius:1.6rem;overflow:hidden}
+.qcard blockquote{margin:0;padding:2.2rem 1.6rem 1.6rem;font:400 clamp(2rem,7vw,3.4rem)/1.1 "Cormorant Garamond",Georgia,serif}
+.qcard blockquote mark{background:none;color:var(--red)}
+.chip{display:inline-block;border:1px solid #c9bfa8;border-radius:99px;padding:.6rem 1rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 .5rem .5rem 0}.chip.d{background:#0d0b09;color:var(--cream);border-color:#0d0b09}
+.qcard .why2{background:#e8dcc0;padding:1.6rem}.qcard .eyebrow{color:#8a6a28}
+footer{padding:2rem 0 3rem;color:var(--mut);font-size:.95rem}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w"><div class="brand">William Shakespeare<b>Macbeth</b></div>
+<nav class="links" aria-label="Sections"><a href="#plot">Plot · 5 Acts</a><a href="#chars">Characters</a><a href="#extract">Extract</a><a href="#film">Film</a><a href="#quote">Quote</a></nav></div></header>
+
+<section class="hero"><div class="w">
+<div class="tags"><span>Tragedy</span><span>Scotland · c. 1606 · Five acts</span></div>
+<p class="q serif">“Fair is foul, and foul is fair.”</p>
+<h1 class="serif">Macbeth</h1>
+<p class="lead">A soldier is told he will be king. He believes the prophecy and then makes it true, by murder. Shakespeare’s shortest tragedy is also his darkest: ambition, guilt and the supernatural, told at a speed that leaves no room to breathe.</p>
+<a class="btn fill" href="#plot">Follow the plot in five acts</a><a class="btn" href="#extract">Read the Act 1 soliloquy</a>
+</div></section>
+<div class="strip">
+<div><div class="eyebrow">The question</div>If you could know the future, would you still choose it?</div>
+<div><div class="eyebrow">The crime</div>A king murdered by his guest, in his host’s house.</div>
+<div><div class="eyebrow">The cost</div>Every murder demands another, until there is no one left to trust.</div>
+<div style="border:0"><div class="eyebrow">The end</div>Prophecy is fulfilled. Not as Macbeth hoped.</div>
+</div>
+
+<section class="sec" id="plot"><div class="w">
+<div class="eyebrow">01 — Detailed plot</div>
+<h2 class="serif">Five acts.<br>One downward spiral.</h2>
+<p class="intro">Choose an act. Each panel gives the sequence of events, the place, and the turn that pushes Macbeth further from any way back.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="actpanel" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="chars"><div class="w">
+<div class="eyebrow">02 — Main characters</div>
+<h2 class="serif">Seven people.<br>One poisoned court.</h2>
+<p class="intro">Select a character to read how they drive the tragedy, and the line that sums them up.</p>
+<div class="chars" id="chars-list"></div>
+<div class="card" id="charpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="extract"><div class="w">
+<div class="eyebrow">03 — Extract &amp; analysis</div>
+<h2 class="serif">“If it were done when ’tis done…”</h2>
+<p class="intro" style="max-width:48rem">Act 1, Scene 7. Macbeth is alone before dinner. Duncan is a guest in his house, and Lady Macbeth has left him to think. This soliloquy is what thinking sounds like when a man already knows the answer.</p>
+<div class="ext"><div class="eyebrow" style="display:flex;justify-content:space-between"><span>Original text · Act 1, Scene 7</span><span>Tap a line</span></div><div id="lines"></div></div>
+<div class="note" id="note" aria-live="polite"></div>
+<div class="grid2">
+<div class="card"><div class="eyebrow">Language: what to notice</div>The syntax is made of conditionals: “if”, “could”, “might”, “would”. The grammar itself hesitates. “Trammel” means to net or trap, as if consequences were fish Macbeth could catch and hold still.</div>
+<div class="card"><div class="eyebrow">Structure</div>Reason, then duty, then pity, then confession. The argument collapses from logic into image, then into truth.</div>
+<div class="card"><div class="eyebrow">Sound</div>Short clauses, repeated “d” and “b” sounds, and sudden breaks. The verse sounds like a mind interrupting itself.</div>
+<div class="card"><div class="eyebrow">The turn</div>Lady Macbeth enters after this speech and reverses it. Reason loses to shame and love.</div>
+</div>
+</div></section>
+
+<section class="sec" id="film"><div class="w">
+<div class="eyebrow">04 — Video extracts from the films</div>
+<h2 class="serif">Watch the persuasion<br>and the dagger.</h2>
+<p class="intro">The focus film is Justin Kurzel’s Macbeth (2015), with Michael Fassbender and Marion Cotillard, compared with Joel Coen’s The Tragedy of Macbeth (2021), with Denzel Washington and Frances McDormand. The clips open on YouTube.</p>
+<div class="vids">
+<a class="vid" href="https://www.youtube.com/results?search_query=Macbeth+2015+Fassbender+if+it+were+done+scene" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Kurzel, 2015</div><h3>The soliloquy and the plot</h3>Macbeth is tormented as he weighs the murder. Lady Macbeth shames him into it.</div></a>
+<a class="vid" href="https://www.youtube.com/results?search_query=Tragedy+of+Macbeth+2021+Lady+Macbeth+persuades+screw+your+courage" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Coen, 2021</div><h3>Lady Macbeth’s persuasion</h3>Macbeth says he will go no further. She challenges his resolve until he agrees.</div></a>
+<a class="vid" href="https://www.youtube.com/results?search_query=Macbeth+2015+Kurzel+tomorrow+and+tomorrow+scene" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Kurzel, 2015</div><h3>“Tomorrow, and tomorrow”</h3>The speech after the queen’s death. Watch the pauses and the light.</div></a>
+</div>
+<h3 class="serif" style="font-size:2rem;margin:2.5rem 0 .3rem">Images from the film</h3>
+<p class="intro" style="margin:0">Tap a frame to add a still from your device. It stays only in your browser tab.</p>
+<div class="stills">
+<label class="slot"><input type="file" accept="image/*"><img alt=""><span>Add a still: the witches</span></label>
+<label class="slot"><input type="file" accept="image/*"><img alt=""><span>Add a still: Lady Macbeth</span></label>
+<label class="slot"><input type="file" accept="image/*"><img alt=""><span>Add a still: the final duel</span></label>
+</div>
+</div></section>
+
+<section class="sec" id="quote"><div class="w">
+<div class="eyebrow">05 — Memorable quote</div>
+<div class="qcard"><blockquote>“Tomorrow, and tomorrow, and tomorrow, creeps in this petty pace from day to day… <mark>Out, out, brief candle!</mark> Life’s but a walking shadow…”</blockquote>
+<div style="padding:0 1.6rem 1.6rem"><span class="chip d">Macbeth · Act 5, Scene 5</span><span class="chip">The “Tomorrow” soliloquy</span></div>
+<div class="why2"><div class="eyebrow">Why this moment stays</div>
+<p>Macbeth has just learned that his wife is dead. He does not weep. He looks at time itself and finds it empty. Tomorrow no longer promises anything; it only repeats, slowly, until it runs out.</p>
+<p>The images shrink life at every step: a candle snuffed out, a shadow walking, an actor who “struts and frets his hour upon the stage”, a tale told by an idiot. After five acts of striving, murder and kingship, Macbeth concludes that all of it signifies nothing.</p></div></div>
+</div></section>
+<footer><div class="w"><span><b>Macbeth</b>, a study page for the drama</span><span>Text of the play is in the public domain.</span></div></footer>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var A=[
+["The Prophecy","A heath · Forres · Inverness","A loyal soldier hears that he could be king.",["Three witches greet Macbeth as Thane of Glamis, Thane of Cawdor and king hereafter. They tell Banquo that he will not be king, but his children will.","The first prophecy comes true almost at once: Duncan makes Macbeth Thane of Cawdor, then names his son Malcolm heir. At Inverness, Lady Macbeth calls on spirits to unsex her, and talks a hesitating Macbeth into the murder."],["The witches’ threefold greeting","Macbeth becomes Thane of Cawdor","Malcolm named Prince of Cumberland","Lady Macbeth’s letter and invocation","Macbeth’s soliloquy in Scene 7","Duncan arrives at Inverness"],"Everything that follows is seeded here: prophecy, temptation, and a marriage that turns thought into action."],
+["The Murder","Inverness","A guest is killed in his host’s house.",["Macbeth sees a dagger in the air and kills the sleeping Duncan. He returns shaken, still holding the daggers, and Lady Macbeth takes them back and smears the guards with blood.","After the Porter lets Macduff in, the body is found. Macbeth kills the guards in a show of rage. Malcolm and Donalbain flee, which makes them look guilty, and Macbeth is crowned."],["The dagger soliloquy","Duncan is murdered","Lady Macbeth returns the daggers","The Porter and the knocking","Macduff finds the body","Malcolm and Donalbain flee"],"Macbeth’s guilt begins at once. The knocking and the blood show that the murder cannot be undone."],
+["The Ghost","Forres · The palace","The king cannot trust anyone.",["Macbeth fears Banquo, whose children the witches said would be kings. He hires murderers. Banquo dies, but his son Fleance escapes.","At the royal banquet Banquo’s ghost sits in Macbeth’s seat. Only Macbeth sees it, and his panic frightens the guests away. He decides to seek out the witches again."],["Macbeth fears Banquo","The murderers are hired","Banquo killed, Fleance escapes","The banquet and the ghost","Macduff refuses to attend","Macbeth plans to visit the witches"],"The first murder demands a second. Macbeth now kills not for a crown, but for safety."],
+["The Apparitions","The witches’ cave · Fife · England","False comfort, and an unforgivable crime.",["At the cauldron the witches show three apparitions: beware Macduff; none of woman born can harm Macbeth; he is safe until Birnam Wood comes to Dunsinane. Macbeth feels invincible.","He has Macduff’s wife and children murdered. In England, Macduff joins Malcolm, hears the news and vows revenge."],["The cauldron and the three apparitions","The line of eight kings","Macbeth seizes Macduff’s castle","The Macduff family is killed","Malcolm tests Macduff’s loyalty","Macduff vows revenge"],"The prophecies sound like safety, but they are traps. Macbeth’s cruelty now turns the country against him."],
+["The Reckoning","Dunsinane · Birnam Wood","Every prophecy comes true, not as Macbeth hoped.",["Lady Macbeth sleepwalks, trying to wash imagined blood from her hands, and then dies. Macbeth answers with the “Tomorrow” speech. Malcolm’s army cuts branches from Birnam Wood to hide its numbers, and the wood seems to move.","Macduff tells Macbeth he was untimely ripped from his mother’s womb, so he was not of woman born. Macduff kills him, and Malcolm is hailed as king."],["Lady Macbeth’s sleepwalking","Her death and the “Tomorrow” speech","Birnam Wood moves","Macbeth and Macduff fight","Macbeth is killed","Malcolm is hailed king"],"The play ends where it began, with a battle and a new king. Order returns, but at the cost of a whole life."]];
+var C=[
+["Macbeth","Thane of Glamis → Thane of Cawdor → King","Courage curdled by ambition","At first he is the play’s admired soldier. The witches do not plant ambition in him; they name what is already there. Once he murders Duncan, each new crime is an attempt to make the first one safe. He moves from hesitation to slaughter to a numb, defiant despair.","I am in blood / Stepp’d in so far that, should I wade no more, / Returning were as tedious as go o’er."],
+["Lady Macbeth","Macbeth’s wife → Queen","Ruthless in speech, fragile in conscience","She drives the plot early on, challenging her husband’s manhood and planning the murder. But she cannot detach herself from what she has done, and guilt overwhelms her in sleep.","Out, damned spot! out, I say!"],
+["The Three Witches","The Weird Sisters","Speakers of riddles","They never order Macbeth to do anything. They speak in paradox and half-truths, and he chooses what to do with them. Fate and free will meet in their words.","Double, double toil and trouble; / Fire burn and cauldron bubble."],
+["Banquo","Fellow general · Macbeth’s friend","The honest man who becomes a threat","He hears the same prophecy but refuses to act on it. His integrity makes him dangerous to Macbeth, and his ghost becomes the image of Macbeth’s conscience.","Oftentimes, to win us to our harm, / The instruments of darkness tell us truths."],
+["King Duncan","King of Scotland","The trusting, generous king","He is gracious and generous, and he trusts the wrong men. His murder is a crime against hospitality, kinship and the order of kingship itself.","There’s no art / To find the mind’s construction in the face."],
+["Macduff","Thane of Fife","The patriot turned avenger","He is the first to suspect Macbeth and stays away from his court. His family’s murder turns him from loyal subject to avenger, and he is the man the witches warned of.","He has no children."],
+["Malcolm","Duncan’s elder son → King","The heir who restores order","He flees after his father’s death, tests Macduff’s honesty in England, and returns with an army. His victory closes the play by restoring rightful order.","The night is long that never finds the day."]];
+var L=["If it were done when ’tis done, then ’twere well","It were done quickly: if the assassination","Could trammel up the consequence, and catch","With his surcease success; that but this blow","Might be the be-all and the end-all here,","But here, upon this bank and shoal of time,","We’d jump the life to come. But in these cases","We still have judgment here; that we but teach","Bloody instructions, which, being taught, return","To plague the inventor: this even-handed justice","Commends the ingredients of our poison’d chalice","To our own lips. He’s here in double trust;","First, as I am his kinsman and his subject,","Strong both against the deed; then, as his host,","Who should against his murderer shut the door,","Not bear the knife myself. Besides, this Duncan","Hath borne his faculties so meek, hath been","So clear in his great office, that his virtues","Will plead like angels, trumpet-tongued, against","The deep damnation of his taking-off;","And pity, like a naked new-born babe,","Striding the blast, or heaven’s cherubin, hors’d","Upon the sightless couriers of the air,","Shall blow the horrid deed in every eye,","That tears shall drown the wind. I have no spur","To prick the sides of my intent, but only","Vaulting ambition, which o’erleaps itself","And falls on the other."];
+var N={1:"The speech opens with “if” and “then”. The grammar hesitates, and the sound of “done” repeated shows a mind going in circles.",3:"“Trammel” means to net or trap. Macbeth imagines consequences as fish he could catch and hold still.",5:"“The be-all and the end-all” is blunt and rhythmic. He wants the crime to end with itself.",6:"“Bank and shoal of time”: this life is a narrow sandbank. He would risk the afterlife, but he knows he cannot.",10:"The poisoned chalice image: violence taught to others returns to the teacher.",12:"Here the argument turns. Three reasons not to kill: he is Duncan’s kinsman, his subject, and his host.",19:"Duncan’s virtues “plead like angels, trumpet-tongued”. The language becomes loud and holy.",21:"Pity as a naked newborn babe: the weakest thing imaginable is shown overpowering a soldier’s will.",25:"He admits there is no reason to act except one. He has no spur, only ambition.",27:"“Vaulting ambition, which o’erleaps itself”: a horseman who jumps too far. The speech breaks off mid-sentence."};
+var tabs=$('#tabs'),ap=$('#actpanel');
+function act(i){
+ [].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k==i)});
+ var a=A[i];
+ ap.innerHTML='<div class="card"><span class="where">'+a[1]+'</span><h3>Act '+(i+1)+' — '+a[0]+'</h3><div class="pull">'+a[2]+'</div><p>'+a[3][0]+'</p><p>'+a[3][1]+'</p></div><div class="act-list"><div class="eyebrow">In this act</div><ol>'+a[4].map(function(t,k){return'<li><i>0'+(k+1)+'</i>'+t+'</li>'}).join('')+'</ol><div class="why"><div class="eyebrow">Why it matters</div>'+a[5]+'</div></div>';
+}
+A.forEach(function(a,i){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML='Act '+(i+1)+'<span>'+a[0]+'</span>';b.onclick=function(){act(i)};tabs.appendChild(b)});
+act(0);
+var cl=$('#chars-list'),cp=$('#charpanel');
+function ch(i){
+ [].forEach.call(cl.children,function(b,k){b.setAttribute('aria-pressed',k==i);b.querySelector('em').textContent=k==i?'● Reading':'Read →'});
+ var c=C[i];cp.innerHTML='<div class="eyebrow">'+c[1]+'</div><h3>'+c[0]+'</h3><div class="tag">'+c[2]+'</div><p>'+c[3]+'</p><div class="pull">“'+c[4]+'”</div>';
+}
+C.forEach(function(c,i){var b=document.createElement('button');b.className='pick';b.innerHTML='<b>'+c[0]+'</b><small>'+c[1]+'</small><em></em>';b.onclick=function(){ch(i)};cl.appendChild(b)});
+ch(0);
+var ln=$('#lines'),nt=$('#note');
+function note(i){
+ [].forEach.call(ln.children,function(b,k){b.setAttribute('aria-pressed',k==i)});
+ nt.innerHTML='<div class="eyebrow">Analysis · The wish for a clean crime</div><h3>'+(i<0?'The wish for a clean crime':'Line '+(i+1))+'</h3><p>'+(i<0?'Macbeth is alone, thinking before the murder. He does not doubt that he can kill Duncan; he doubts whether the killing can ever be finished. He wants the act to end with itself, with no consequence leaking into this life or the next.':(N[i+1]||'Follow the argument: each clause adds a reason against the murder.'))+'</p>';
+}
+L.forEach(function(t,i){var b=document.createElement('button');b.className='ln'+(N[i+1]?' n':'');b.setAttribute('aria-pressed','false');b.innerHTML='<i>'+(i+1)+'</i><span>'+t+'</span>';b.onclick=function(){note(i)};ln.appendChild(b)});
+note(-1);
+document.querySelectorAll('.slot input').forEach(function(inp){inp.addEventListener('change',function(){
+ var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var m=inp.parentNode.querySelector('img'),s=inp.parentNode.querySelector('span');m.src=r.result;m.alt=s.textContent.replace('Add a still: ','Film still: ');m.style.display='block';s.style.display='none'};
+ r.readAsDataURL(f)})});
+</script>
+
+<!-- link back to the shared entrance page -->
+<a href="../" aria-label="Back to all the plays" style="all:unset;position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;padding:10px 16px;border-radius:99px;background:rgba(12,12,14,.88);color:#fff;border:1px solid rgba(255,255,255,.35);font:600 14px/1.2 system-ui,sans-serif;cursor:pointer">← All plays</a>
+</body>
+</html>

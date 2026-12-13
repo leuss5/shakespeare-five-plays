@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romeo &amp; Juliet — Shakespeare's Plot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0b1e; --bg2:#1a1333; --card:#221a40; --ink:#f4efff; --muted:#b9add9;
+    --rose:#ff4d7d; --gold:#ffc857; --blue:#4da3ff; --violet:#9b6bff; --teal:#2fd6b5;
+    --capu:#ff4d7d; --mont:#4da3ff; --neut:#ffc857;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  section{padding:88px 0}
+  .kicker{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 14px}
+  .lead{color:var(--muted);max-width:680px;font-size:1.05rem}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(15,11,30,.8);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+  nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+  .logo{font-family:"Playfair Display",serif;font-weight:800;font-size:1.15rem}
+  .logo b{color:var(--rose)}
+  .links{display:flex;gap:16px;margin-left:auto;font-size:.88rem}
+  .links a{text-decoration:none;color:var(--muted)} .links a:hover{color:var(--ink)}
+  .links a.on{color:var(--gold);font-weight:700}
+  .logo{text-decoration:none;white-space:nowrap}
+  @media(max-width:900px){.links{overflow-x:auto;white-space:nowrap;padding:8px 0}}
+
+  /* VIEWS + MENU */
+  .view{display:none} .view.on{display:block;animation:pop .35s}
+  .menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:1000px){.menu{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.menu{grid-template-columns:1fr}}
+  .mcard{position:relative;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid rgba(255,255,255,.1);transition:transform .2s,border-color .2s}
+  .mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,center);transition:transform .5s}
+  .mcard:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,11,30,.1) 20%,rgba(15,11,30,.93))}
+  .mcard b,.mcard small{position:relative;z-index:1}
+  .mcard b{font-family:"Playfair Display",serif;font-size:1.35rem;line-height:1.2} .mcard small{color:#d9cff2}
+  .mcard:hover,.mcard:focus-visible{transform:translateY(-5px);border-color:var(--gold)} .mcard:hover img{transform:scale(1.06)}
+  .pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:26px 22px 40px}
+
+  /* MUSIC: fixed on the right side, vertically centred */
+  .music{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:60;width:230px;display:flex;flex-direction:column;gap:16px;background:rgba(26,19,51,.97);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 16px;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+  .music #mplayer{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none} /* audio only: the video is hidden */
+  .music .info{font-size:.8rem;line-height:1.45;color:var(--muted)}
+  .music .info b{display:block;color:var(--ink);font-size:1.05rem;line-height:1.3;margin:6px 0 8px}
+  .music .info .tagline{color:var(--gold);font-weight:700;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+  .music .ctrl{display:grid;gap:12px;justify-items:center}
+  .music .row{display:flex;align-items:center;gap:8px}
+  .music button,.music .ctrl a{width:38px;height:38px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:grid;place-items:center;padding:0}
+  .music button:hover{background:rgba(255,255,255,.26)} .music #mbtn,.music .ctrl a{background:var(--rose)}
+  .music input{width:92px;accent-color:var(--rose)}
+  .music.min{width:auto;padding:9px;right:12px} .music.min .info,.music.min .vol{display:none} .music.min .row{flex-direction:column}
+  /* on narrower screens the content moves left, so the player never covers it */
+  @media(min-width:1001px) and (max-width:1640px){body:not(.mini) .wrap{margin-right:262px;margin-left:max(0px,calc((100% - 1382px)/2))}}
+  @media(max-width:1290px){body.mini .wrap{margin-right:72px}}
+  @media(max-width:1000px){.music{width:auto;padding:9px;right:8px}.music .info,.music .vol,.music #mfold{display:none}.music .row{flex-direction:column}.wrap,body.mini .wrap{margin-right:60px}}
+
+  /* CLIPS */
+  .clips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
+  /* HERO */
+  .hero{min-height:64vh;padding:50px 0;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 20% 30%,rgba(77,163,255,.35),transparent 45%),radial-gradient(circle at 80% 70%,rgba(255,77,125,.4),transparent 45%),linear-gradient(160deg,#120d26,#2a1040)}
+  .hero h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:800}
+  .hero h1 .amp{color:var(--gold);font-style:italic}
+  .hero p{max-width:640px;margin:18px auto 30px;color:#e2d9ff;font-size:1.1rem}
+  .houses{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .pill{padding:8px 16px;border-radius:99px;font-weight:700;font-size:.85rem}
+  .pill.m{background:rgba(77,163,255,.18);color:var(--mont);border:1px solid var(--mont)}
+  .pill.c{background:rgba(255,77,125,.18);color:var(--capu);border:1px solid var(--capu)}
+  .pill.v{background:rgba(255,200,87,.15);color:var(--gold);border:1px solid var(--gold)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(90deg,var(--rose),var(--violet));color:#fff}
+  .btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+  .hero .ctas{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+  .petal{position:absolute;width:14px;height:14px;background:var(--rose);border-radius:70% 0 70% 0;opacity:.5;animation:fall linear infinite}
+  @keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(105vh) rotate(540deg)}}
+
+  /* PROLOGUE strip */
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:34px}
+  .fact{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid rgba(255,255,255,.06)}
+  .fact .n{font-family:"Playfair Display",serif;font-size:1.8rem;color:var(--gold)}
+  .fact small{color:var(--muted)}
+
+  /* ACTS */
+  .acts-nav{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 20px}
+  .act-tab{flex:1 1 140px;background:var(--card);border:2px solid transparent;color:var(--ink);border-radius:14px;padding:14px;cursor:pointer;text-align:left;font:inherit;transition:.2s}
+  .act-tab b{display:block;font-family:"Playfair Display",serif;font-size:1.3rem}
+  .act-tab small{color:var(--muted)}
+  .act-tab.on{border-color:var(--act);background:color-mix(in srgb,var(--act) 18%,var(--card))}
+  .tension{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin-bottom:24px;position:relative;overflow:hidden}
+  .tension i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--teal),var(--gold),var(--rose));border-radius:99px;transition:width .5s}
+  .act-panel{display:none;grid-template-columns:1.3fr 1fr;gap:22px;animation:pop .35s}
+  .act-panel.on{display:grid}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+  @media(max-width:820px){.act-panel.on{grid-template-columns:1fr}}
+  .beats{list-style:none;position:relative;padding-left:26px}
+  .beats:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.15)}
+  .beats li{position:relative;margin-bottom:16px;background:var(--card);padding:14px 16px;border-radius:14px}
+  .beats li:before{content:"";position:absolute;left:-24px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--act);box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+  .beats li .sc{font-size:.75rem;color:var(--act);font-weight:700;letter-spacing:.06em}
+  .act-side{display:flex;flex-direction:column;gap:14px}
+  .tag{border-radius:14px;padding:16px;background:var(--card);border-left:4px solid var(--c)}
+  .tag h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--c);margin-bottom:4px}
+  .turn{background:linear-gradient(135deg,rgba(255,77,125,.25),rgba(155,107,255,.2));border:1px solid var(--rose);border-radius:var(--r);padding:20px;margin-top:26px}
+
+  /* CHARACTERS */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+  .chip{border:1px solid rgba(255,255,255,.2);background:transparent;color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:.85rem}
+  .chip.on{background:var(--ink);color:var(--bg)}
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .char{background:var(--card);border-radius:var(--r);padding:20px;border-top:5px solid var(--h);cursor:pointer;transition:.2s;position:relative}
+  .char:hover{transform:translateY(-4px)}
+  .char.dim{opacity:.25}
+  .char.hl{box-shadow:0 0 0 2px var(--gold)}
+  .char .pic{display:block;width:calc(100% + 40px);margin:-20px -20px 14px;aspect-ratio:4/3;object-fit:cover;object-position:var(--p,center 25%);border-radius:13px 13px 0 0}
+  .char .src{font-size:.7rem;color:var(--muted);opacity:.85;margin:10px 0 0}
+  .char h3{font-size:1.3rem}
+  .char .house{font-size:.75rem;color:var(--h);font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+  .char p{color:var(--muted);font-size:.92rem;margin:8px 0}
+  .bonds{display:flex;flex-wrap:wrap;gap:6px}
+  .bond{font-size:.72rem;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08)}
+  .hint{color:var(--muted);font-size:.85rem;margin-top:12px}
+
+  /* SCENE */
+  .scene-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:30px}
+  @media(max-width:900px){.scene-grid{grid-template-columns:1fr}}
+  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .poster{position:absolute;inset:0;display:grid;place-items:center;background:#000;text-decoration:none}
+  .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .2s}
+  .poster:hover img{opacity:1}
+  .play{position:relative;width:76px;height:76px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:1.7rem;padding-left:5px}
+  .plabel{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-weight:700;font-size:.9rem;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+  .film-note{margin-top:14px;font-size:.9rem;color:var(--muted);background:var(--card);padding:14px 16px;border-radius:14px}
+  .sonnet{background:linear-gradient(160deg,#2b2050,#1d1638);border-radius:var(--r);padding:24px;font-family:"Playfair Display",serif;font-size:1.02rem}
+  .sonnet .ln{display:grid;grid-template-columns:70px 1fr 22px;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;transition:.15s}
+  .sonnet .ln:hover,.sonnet .ln.on{background:rgba(255,255,255,.08)}
+  .sonnet .who{font-family:Inter,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.08em;padding-top:5px}
+  .who.r{color:var(--mont)} .who.j{color:var(--capu)}
+  .sonnet .rh{font-family:Inter,sans-serif;font-size:.72rem;color:var(--gold);padding-top:5px;text-align:right}
+  .sonnet .gap{height:10px}
+  .sonnet .kiss{text-align:center;font-family:Inter;font-size:.8rem;color:var(--gold);margin:8px 0;font-style:italic}
+  .gloss{margin-top:14px;min-height:92px;background:rgba(255,200,87,.1);border:1px dashed var(--gold);border-radius:14px;padding:14px;font-size:.92rem}
+  .translation{margin-top:12px}
+  .translation summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:.9rem}
+  .translation p{color:var(--muted);font-size:.9rem;margin-top:8px}
+  .analysis{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:34px}
+  .an{background:var(--card);border-radius:var(--r);padding:20px}
+  .an .ic{font-size:1.6rem}
+  .an h3{font-size:1.15rem;margin:6px 0}
+  .an p{color:var(--muted);font-size:.92rem}
+  .plotlink{margin-top:26px;background:linear-gradient(90deg,rgba(77,163,255,.2),rgba(255,77,125,.2));border-radius:var(--r);padding:22px}
+  .plotlink h3{margin-bottom:10px}
+  .plotlink ol{padding-left:20px} .plotlink li{margin-bottom:6px}
+
+  /* FULL CAST */
+  .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:26px}
+  .cast-col{background:var(--card);border-radius:var(--r);padding:20px;border-top:5px solid var(--h)}
+  .cast-col h3{font-size:1.25rem;color:var(--h);margin-bottom:10px}
+  .cast-col dl{display:grid;gap:10px}
+  .cast-col dt{font-weight:700}
+  .cast-col dd{color:var(--muted);font-size:.88rem;margin-top:-8px}
+
+  /* VERONA */
+  .verona{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  @media(max-width:820px){.verona{grid-template-columns:1fr}}
+  .shot.tall{aspect-ratio:3/4}
+  .shot.tall figcaption{padding:60px 16px 16px;font-size:.85rem;line-height:1.45;background:linear-gradient(transparent,rgba(0,0,0,.88) 45%)}
+  .shot.tall figcaption b{font-family:"Playfair Display",serif;font-size:1.2rem;color:var(--gold)}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+  .shot{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--card)}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:.82rem}
+
+  /* QUOTE */
+  .quote{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
+  @media(max-width:820px){.quote{grid-template-columns:1fr}}
+  .quote .shot{aspect-ratio:3/4}
+  blockquote{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.3}
+  blockquote:before{content:"“";color:var(--rose);font-size:4rem;line-height:0;vertical-align:-.4em;margin-right:6px}
+  .cite{color:var(--gold);margin:14px 0 6px;font-weight:700}
+  .deep-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;background:rgba(5,3,12,.75);display:none;place-items:center;z-index:100;padding:20px}
+  .modal.on{display:grid}
+  .modal .box{background:var(--bg2);max-width:560px;width:100%;border-radius:20px;padding:28px;border:1px solid rgba(255,255,255,.12);animation:pop .25s;max-height:85vh;overflow:auto}
+  .modal h3{font-size:1.6rem;margin-bottom:10px}
+  .modal ul{padding-left:18px;color:var(--muted)} .modal li{margin-bottom:8px}
+  .modal .x{float:right;background:none;border:0;color:var(--ink);font-size:1.6rem;cursor:pointer}
+
+  /* GROUP CARD */
+  .group{max-width:520px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:20px;font-size:.88rem}
+  .group h4{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .due{background:rgba(255,77,125,.18);color:var(--rose);padding:3px 10px;border-radius:99px;letter-spacing:0;text-transform:none;font-size:.78rem}
+  .role{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .role:last-child{border:0}
+  .role span:first-child{color:var(--muted)}
+  .credits{max-width:760px;margin:34px auto 0;color:var(--muted);font-size:.85rem} .credits h3{color:var(--ink);margin-bottom:8px} .credits li{margin:0 0 6px 18px}
+  .sub{font-size:1.5rem;margin-top:40px}
+  .gallery a{color:inherit}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 0 50px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home">Romeo <b>&amp;</b> Juliet</a>
+    <div class="links">
+      <a href="#home">Menu</a>
+      <a href="#plot">Plot</a>
+      <a href="#characters">Characters</a>
+      <a href="#cast">Full cast</a>
+      <a href="#scene">The scene</a>
+      <a href="#verona">Verona</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#quote">Quote</a>
+      <a href="#group">Our group</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main>
+<div class="view on" data-view="home">
+<header class="hero">
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="kicker">William Shakespeare · c. 1595</div>
+    <h1>Romeo <span class="amp">&amp;</span> Juliet</h1>
+    <p>Two feuding families, a Verona at war, barely five days between the first glance and the tomb. A tragedy built on haste, chance and the hatred of the adults.</p>
+    <div class="houses">
+      <span class="pill m">Montagues</span>
+      <span class="pill v">Verona</span>
+      <span class="pill c">Capulets</span>
+    </div>
+  </div>
+</header>
+
+<section style="padding:44px 0 80px">
+  <div class="wrap">
+    <div class="kicker">Main menu</div>
+    <h2>Choose a page</h2>
+    <div class="menu" style="margin-top:22px">
+      <a class="mcard" href="#plot"><img src="img/film-kiss.jpg" alt=""><b>Plot</b><small>The five acts, step by step</small></a>
+      <a class="mcard" href="#characters"><img src="img/char-juliet.jpg" alt=""><b>Characters</b><small>Who they are and how they are linked</small></a>
+      <a class="mcard" href="#cast"><img src="img/film-party.jpg" alt=""><b>Full cast</b><small>Every character, house by house</small></a>
+      <a class="mcard" href="#scene"><img src="img/film-aquarium.jpg" alt=""><b>The scene</b><small>Video, text and analysis of I.5</small></a>
+      <a class="mcard" href="#verona"><img src="img/juliets-house.jpg" alt="" style="--p:center 35%"><b>Verona</b><small>Our photos of the city</small></a>
+      <a class="mcard" href="#gallery"><img src="img/film-pool.jpg" alt=""><b>Gallery</b><small>Images from the film and the city</small></a>
+      <a class="mcard" href="#quote"><img src="img/film-candles.jpg" alt=""><b>Quote</b><small>A memorable line</small></a>
+      <a class="mcard" href="#group"><img src="img/verona-sunset.jpg" alt="" style="--p:center 60%"><b>Our group</b><small>Roles and sources</small></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="plot">
+<!-- INTRO -->
+<section>
+  <div class="wrap">
+    <div class="kicker">The Prologue tells us the ending</div>
+    <h2>“A pair of star-crossed lovers”</h2>
+    <p class="lead">Before the story even begins, the Chorus announces that the two young lovers will die and that only their death will end the families' hatred. The audience does not wonder <em>what</em> will happen but <em>how</em>: the whole tragedy runs on dramatic irony.</p>
+    <div class="facts">
+      <div class="fact"><div class="n">5</div><small>acts, ~5 days of story</small></div>
+      <div class="fact"><div class="n">14</div><small>Juliet's age (almost)</small></div>
+      <div class="fact"><div class="n">6</div><small>deaths on stage or reported</small></div>
+      <div class="fact"><div class="n">1</div><small>letter that never arrived</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLOT -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="kicker">Plot act by act</div>
+    <h2>From love to the tomb in five acts</h2>
+    <p class="lead">Click an act: the bar shows how the tragic tension rises.</p>
+
+    <div class="acts-nav" id="actsNav">
+      <button class="act-tab on" data-act="1" style="--act:var(--teal)"><b>I</b><small>The meeting</small></button>
+      <button class="act-tab" data-act="2" style="--act:var(--blue)"><b>II</b><small>The secret wedding</small></button>
+      <button class="act-tab" data-act="3" style="--act:var(--rose)"><b>III</b><small>The tragic turn</small></button>
+      <button class="act-tab" data-act="4" style="--act:var(--violet)"><b>IV</b><small>The potion</small></button>
+      <button class="act-tab" data-act="5" style="--act:var(--gold)"><b>V</b><small>The tomb</small></button>
+    </div>
+    <div class="tension"><i id="tension" style="width:20%"></i></div>
+
+    <!-- ACT I -->
+    <div class="act-panel on" data-panel="1" style="--act:var(--teal)">
+      <ul class="beats">
+        <li><div class="sc">I.1</div>A street brawl between Capulet and Montague servants; Tybalt reignites it. Prince Escalus threatens the <b>death penalty</b> for anyone who disturbs the peace again.</li>
+        <li><div class="sc">I.1–2</div>Romeo is lovesick for Rosaline, who rejects him. Paris asks Capulet for Juliet's hand. Benvolio convinces Romeo to go (masked) to the Capulet feast.</li>
+        <li><div class="sc">I.4</div>Mercutio mocks love-dreams with the Queen Mab speech; Romeo has a premonition of death.</li>
+        <li><div class="sc">I.5</div>At the feast Romeo sees Juliet: love at first sight and the <b>first kiss</b> (the shared sonnet). Tybalt recognises Romeo and wants to kill him, but Capulet stops him. Only afterwards do the two learn they are enemies.</li>
+      </ul>
+      <div class="act-side">
+        <div class="tag" style="--c:var(--teal)"><h4>Conflict</h4>The ancient family hatred versus a love born in an instant.</div>
+        <div class="tag" style="--c:var(--gold)"><h4>Seed of the tragedy</h4>Tybalt swears revenge: “this intrusion shall… convert to bitt'rest gall”.</div>
+        <div class="tag" style="--c:var(--rose)"><h4>Key line</h4><em>“My only love sprung from my only hate!”</em></div>
+      </div>
+    </div>
+
+    <!-- ACT II -->
+    <div class="act-panel" data-panel="2" style="--act:var(--blue)">
+      <ul class="beats">
+        <li><div class="sc">II.2</div><b>Balcony scene</b>: Juliet, thinking she is alone, confesses her love (“What's in a name?”). Romeo reveals himself; they swear love and decide to marry.</li>
+        <li><div class="sc">II.3</div>Friar Laurence agrees to marry them, hoping the wedding will <b>reconcile the families</b>. He warns: “Wisely and slow; they stumble that run fast”.</li>
+        <li><div class="sc">II.4–5</div>The Nurse acts as messenger. Meanwhile Tybalt has sent Romeo a challenge to a duel.</li>
+        <li><div class="sc">II.6</div>Secret wedding in the Friar's cell.</li>
+      </ul>
+      <div class="act-side">
+        <div class="tag" style="--c:var(--blue)"><h4>Turning point</h4>Love becomes a legal and sacred bond: there is no going back.</div>
+        <div class="tag" style="--c:var(--gold)"><h4>Foreshadowing</h4><em>“These violent delights have violent ends.”</em></div>
+        <div class="tag" style="--c:var(--rose)"><h4>Theme</h4>Haste: less than 24 hours after meeting, they are married.</div>
+      </div>
+    </div>
+
+    <!-- ACT III -->
+    <div class="act-panel" data-panel="3" style="--act:var(--rose)">
+      <ul class="beats">
+        <li><div class="sc">III.1</div>Tybalt provokes Romeo, who refuses to fight (they are now kin). Mercutio takes up the challenge instead.</li>
+        <li><div class="sc">III.1</div>Romeo steps in and Tybalt <b>kills Mercutio</b> under his arm. “A plague o' both your houses!”</li>
+        <li><div class="sc">III.1</div>In revenge Romeo <b>kills Tybalt</b>. The Prince <b>banishes him to Mantua</b>.</li>
+        <li><div class="sc">III.5</div>Their only wedding night. At dawn Romeo flees. Capulet decides Juliet will marry <b>Paris on Thursday</b>; she refuses, her father threatens to throw her out. Even the Nurse advises Paris: Juliet is left alone.</li>
+      </ul>
+      <div class="act-side">
+        <div class="tag" style="--c:var(--rose)"><h4>Tragic turn</h4>Mercutio's death: here the romantic comedy becomes a tragedy.</div>
+        <div class="tag" style="--c:var(--gold)"><h4>Key line</h4><em>“O, I am fortune's fool!”</em></div>
+        <div class="tag" style="--c:var(--violet)"><h4>Conflict</h4>Juliet versus her family: obedience or love.</div>
+      </div>
+    </div>
+
+    <!-- ACT IV -->
+    <div class="act-panel" data-panel="4" style="--act:var(--violet)">
+      <ul class="beats">
+        <li><div class="sc">IV.1</div>Desperate, Juliet goes to the Friar threatening suicide. He gives her a <b>potion</b>: it will make her seem dead for 42 hours.</li>
+        <li><div class="sc">IV.1</div>The plan: she will be laid in the family tomb, the Friar will write to Romeo, who will take her to Mantua.</li>
+        <li><div class="sc">IV.2–3</div>Juliet pretends to obey; Capulet <b>moves the wedding to Wednesday</b>. At night she drinks, amid fears and visions of Tybalt.</li>
+        <li><div class="sc">IV.5</div>The Nurse finds her “dead”: the wedding feast turns into a funeral.</li>
+      </ul>
+      <div class="act-side">
+        <div class="tag" style="--c:var(--violet)"><h4>Turning point</h4>A risky plan that depends entirely on a letter.</div>
+        <div class="tag" style="--c:var(--gold)"><h4>Irony</h4>Bringing the wedding forward speeds up the disaster: time works against the lovers.</div>
+        <div class="tag" style="--c:var(--rose)"><h4>Theme</h4>Apparent death / real death: love and death blur together.</div>
+      </div>
+    </div>
+
+    <!-- ACT V -->
+    <div class="act-panel" data-panel="5" style="--act:var(--gold)">
+      <ul class="beats">
+        <li><div class="sc">V.1</div>Balthasar tells Romeo that Juliet is dead. Romeo buys <b>poison</b> from an apothecary and rushes to Verona.</li>
+        <li><div class="sc">V.2</div>Friar John could not deliver the letter: stopped by a <b>plague quarantine</b>.</li>
+        <li><div class="sc">V.3</div>In the tomb Romeo kills Paris, kisses Juliet and <b>drinks the poison</b>. She wakes moments later, sees Romeo dead and <b>stabs herself</b> with his dagger.</li>
+        <li><div class="sc">V.3</div>The Friar tells everything. Capulet and Montague shake hands and promise golden statues of the children: <b>peace comes too late</b>.</li>
+      </ul>
+      <div class="act-side">
+        <div class="tag" style="--c:var(--gold)"><h4>Outcome</h4>The lovers die and the families reconcile, as the Prologue announced.</div>
+        <div class="tag" style="--c:var(--rose)"><h4>Chance or guilt?</h4>A lost letter, a few minutes too late… but the real cause is the adults' hatred.</div>
+        <div class="tag" style="--c:var(--blue)"><h4>Final line</h4><em>“For never was a story of more woe / Than this of Juliet and her Romeo.”</em></div>
+      </div>
+    </div>
+
+    <div class="turn">
+<strong>In short —</strong>
+      <b>Conflict</b>: family hatred vs love. <b>Tragic turn</b>: deaths of Mercutio and Tybalt (III.1). <b>Outcome</b>: double suicide and peace between the houses.
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="characters">
+<!-- CHARACTERS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Who drives the story</div>
+    <h2>Characters and bonds</h2>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="m">Montagues</button>
+      <button class="chip" data-f="c">Capulets</button>
+      <button class="chip" data-f="n">Neutral</button>
+    </div>
+    <div class="chars" id="chars"></div>
+    <p class="hint">Click a character to highlight their bonds.</p>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="cast">
+<!-- FULL CAST -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Dramatis personae</div>
+    <h2>All the characters</h2>
+    <p class="lead">The complete list, grouped by house, one line each.</p>
+    <div class="cast" id="cast-list"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="scene">
+<!-- SCENE ANALYSIS -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="kicker">Act I, scene 5 · The Capulet feast</div>
+    <h2>The first meeting: a sonnet for two voices</h2>
+    <p class="lead">Two short clips from Baz Luhrmann's film (1996) show the first glance and the first meeting. We use them as a window on the scene: the focus is Shakespeare's text and its role in the plot.</p>
+
+    <div class="scene-grid">
+      <div>
+        <div class="clips" id="clips">
+          <button class="chip on" data-clip="2">▶ The first meeting</button>
+          <button class="chip" data-clip="1">▶ The first glance</button>
+        </div>
+        <div class="video" id="video"></div>
+        <div class="film-note">
+          <b>What the film helps us see:</b> the two first see each other through an <b>aquarium</b>: close but divided by a barrier, like their families. The costumes echo the text's imagery: Romeo is a <b>knight</b> (the devoted pilgrim), Juliet an <b>angel</b> (the “saint”), while Tybalt is dressed as a devil. Water returns in the balcony scene: love is born in a world apart from the violence of the party.
+        </div>
+      </div>
+
+      <div>
+        <div class="sonnet" id="sonnet"></div>
+        <div class="gloss" id="gloss">👆 Hover or click a line to read the note.</div>
+        <details class="translation">
+          <summary>Plain-English paraphrase</summary>
+          <p><b>Romeo:</b> If my unworthy hand offends this holy shrine, my gentle penance is this: my lips, two blushing pilgrims, are ready to smooth that rough touch with a kiss. <b>Juliet:</b> Good pilgrim, you're too hard on your hand, which shows proper devotion: saints have hands that pilgrims touch, and palm to palm is the pilgrims' kiss. <b>R:</b> Don't saints have lips too? <b>J:</b> Yes, lips to pray with. <b>R:</b> Then, dear saint, let lips do what hands do; grant my prayer, or my faith will turn to despair. <b>J:</b> Saints don't move, even when they grant prayers. <b>R:</b> Then stay still while I take what I prayed for. <i>(He kisses her.)</i> Now my sin is washed away by your lips. <b>J:</b> Then my lips have the sin they took. <b>R:</b> Sin from my lips? What a sweet crime! Give me my sin back. <b>J:</b> You kiss by the book.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="analysis">
+      <div class="an"><div class="ic">📜</div><h3>Form: a shared sonnet</h3><p>The first 14 lines form a Shakespearean sonnet spoken by two voices: three quatrains and a couplet (ABAB CBCB DEDE FF). Juliet picks up Romeo's rhyme this / kiss in her own quatrain. Love is born inside a shared poetic form: they “complete” the same poem, a sign of instant harmony.</p></div>
+      <div class="an"><div class="ic">🙏</div><h3>Religious language</h3><p>Shrine, pilgrims, saint, prayer, sin: love is framed as sacred devotion, not mere desire. Wordplay on <i>palm</i> (hand) and <i>palmer</i> (pilgrim carrying a palm leaf).</p></div>
+      <div class="an"><div class="ic">⚖️</div><h3>Who leads the game?</h3><p>Romeo proposes, but Juliet answers wittily, corrects his metaphors and sets the pace. She is not passive: she is his equal, even sharper.</p></div>
+      <div class="an"><div class="ic">🎭</div><h3>Dramatic irony</h3><p>A few lines earlier Tybalt recognised Romeo and swore revenge: the audience knows this love is already in danger, the lovers don't. And “You kiss by th' book” is ambiguous: compliment or tease?</p></div>
+    </div>
+
+    <div class="plotlink">
+      <h3>Why this scene drives the plot</h3>
+      <ol>
+        <li><b>It triggers the action</b>: without this meeting, no balcony, no wedding, no exile.</li>
+        <li><b>Hatred is born too</b>: in the same scene Tybalt recognises Romeo → the duel in III.1 starts here.</li>
+        <li><b>Revelation</b>: right after, they learn each other's identity (“My only love sprung from my only hate”): love and conflict are tied forever.</li>
+        <li><b>Rosaline forgotten</b>: the sudden switch shows the impulsive passion and haste that will lead to ruin.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="verona">
+<!-- VERONA -->
+<section style="background:linear-gradient(180deg,var(--bg),#1f1230)">
+  <div class="wrap">
+    <div class="kicker">The places of the story, today · Photos taken by our group</div>
+    <h2>Verona: where it all happens</h2>
+    <p class="lead">As far as we know, Shakespeare never saw Verona, yet the city is the true space of the tragedy: its squares host the brawls, its walls are the border beyond which there is only exile.</p>
+    <div class="verona">
+      <figure class="shot tall" style="--a:#ffc857;--b:#ff4d7d">
+        <img src="img/juliets-house.jpg" alt="Juliet's House, Verona">
+        <figcaption><b>Juliet's House</b><br>The balcony and the bronze statue evoke scene II.2: “What's in a name?”. Juliet speaks alone, sure no one can hear her.</figcaption>
+      </figure>
+      <figure class="shot tall" style="--a:#9b6bff;--b:#4da3ff">
+        <img src="img/verona-arena.jpg" alt="The Verona Arena at night">
+        <figcaption><b>The Arena</b><br>Public Verona, ruled by the Prince. For the banished Romeo “there is no world without Verona walls” (III.3): exile is like death.</figcaption>
+      </figure>
+      <figure class="shot tall" style="--a:#ff4d7d;--b:#ffc857">
+        <img src="img/verona-sunset.jpg" alt="Sunset over Verona">
+        <figcaption><b>Light and dark</b><br>“Juliet is the sun” (II.2). The lovers live by night; dawn separates them (III.5) and at the end the sun will not show its head over the grieving city (V.3).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="gallery">
+<!-- GALLERY -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Visual support</div>
+    <h2>Gallery</h2>
+    <p class="lead">The story on screen and the real places in Verona. Click a film image to watch the clip.</p>
+    <h3 class="sub">Images from the film</h3>
+    <div class="gallery" id="gallery"></div>
+    <h3 class="sub">The city of Verona</h3>
+    <div class="gallery" id="city"></div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="quote">
+<!-- QUOTE -->
+<section style="background:linear-gradient(160deg,#2a1040,#120d26)">
+  <div class="wrap quote">
+    <figure class="shot" style="--a:#ff4d7d;--b:#4da3ff">
+      <img src="img/verona-sunset.jpg" alt="Sunset over Verona">
+    </figure>
+    <div>
+      <div class="kicker">Memorable quote</div>
+      <blockquote>These violent delights have violent ends, and in their triumph die, like fire and powder, which as they kiss consume.</blockquote>
+      <div class="cite">— Friar Laurence · Act II, scene 6</div>
+      <p style="color:var(--muted)">The Friar predicts the couple's fate just before the wedding: a love too intense burns out fast.</p>
+      <div class="deep-btns">
+        <button class="btn ghost" data-modal="fate">✨ Fate or choice?</button>
+        <button class="btn ghost" data-modal="light">🌙 Light and dark</button>
+        <button class="btn ghost" data-modal="time">⏳ Time and haste</button>
+        <button class="btn ghost" data-modal="sonnet">📜 What is a sonnet</button>
+        <button class="btn ghost" data-modal="verona">🏛️ Why Verona?</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="view" data-view="group">
+<!-- GROUP CARD -->
+<section style="padding:60px 0">
+  <div class="wrap">
+    <div class="kicker">Who did what</div>
+    <h2 style="margin-bottom:26px">Our group</h2>
+    <div class="group">
+      <h4><span>Working group</span><span class="due" id="due">📅 14 Dec</span></h4>
+      <div class="role"><span>🎤 Speaker</span><b>Matteo Marona</b></div>
+      <div class="role"><span>📝 Recorder</span><b>Filippo Paoletti</b></div>
+      <div class="role"><span>🔎 Resourcer</span><b>Alessandro Pistucchia</b></div>
+      <div class="role"><span>🎬 Producer</span><b>Leonardo Bartoli</b></div>
+      <div class="role"><span>🤫⏱️ Silence &amp; Time Guardian</span><b>Carla Tarquini</b></div>
+    </div>
+    <div class="credits">
+      <h3>Sources and image credits</h3>
+      <ul>
+        <li>Text: W. Shakespeare, <i>Romeo and Juliet</i> (c. 1595)</li>
+        <li>Juliet's House, the Arena, sunset over Verona: photos taken by our group</li>
+        <li>1996 film images and clips: <i>Romeo + Juliet</i>, dir. Baz Luhrmann, frames and clips from YouTube (Movieclips and other channels); used for educational purposes</li>
+        <li>Piazza delle Erbe: Orledio, CC BY-SA 4.0</li>
+        <li>Ponte Pietra: CEphoto, Uwe Aranas, CC BY-SA 3.0</li>
+        <li>Castelvecchio bridge: Ввласенко, CC BY-SA 3.0</li>
+        <li>Juliet's tomb: Sailko, CC BY-SA 4.0</li>
+        <li>Romeo's House: Elliott Brown, CC BY 2.0 (city photos via Wikimedia Commons)</li>
+        <li>Soundtrack of this page: <i>Romeo and Juliet</i>, Dire Straits (from the album <i>Making Movies</i>, 1980), played from YouTube. It is not part of the 1996 film soundtrack.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="wrap pager" id="pager"></div>
+</main>
+
+<footer>
+  Source: W. Shakespeare, <i>Romeo and Juliet</i> (c. 1595). Video: <i>Romeo + Juliet</i>, B. Luhrmann (1996), used as a teaching aid.
+</footer>
+
+<div class="music" aria-label="Soundtrack of this page">
+  <div id="mplayer" aria-hidden="true"></div>
+  <div class="info"><span class="tagline">♫ The soundtrack of our page</span>
+    <b>Romeo and Juliet – Dire Straits (1980)</b>
+    <span class="why">We chose this song because it retells Shakespeare's story in a modern city: Romeo sings under Juliet's window, but here their love ends because they grow apart, not because of their families.</span></div>
+  <div class="ctrl">
+    <div class="row">
+      <button id="mbtn" aria-label="Play or pause the music" title="Play / pause">▶</button>
+      <button id="mstop" aria-label="Stop the music" title="Stop">⏹</button>
+      <button id="mfold" aria-label="Hide or show the player" title="Hide / show">▾</button>
+    </div>
+    <div class="row vol">
+      <button id="vdown" aria-label="Volume down" title="Volume down">−</button>
+      <input id="vol" type="range" min="0" max="100" step="5" value="25" aria-label="Volume">
+      <button id="vup" aria-label="Volume up" title="Volume up">+</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="box"><button class="x" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+
+<script>
+/* ---------- petals ---------- */
+const hero=document.querySelector('.hero');
+for(let i=0;i<18;i++){const p=document.createElement('span');p.className='petal';
+  p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*15)+'s';
+  p.style.background=['#ff4d7d','#ffc857','#9b6bff'][i%3];hero.appendChild(p);}
+
+/* ---------- scene video + background music ----------
+   YouTube refuses to embed in pages opened from disk (error 153), so the players are
+   used only on http/https (START.bat); otherwise posters and links open YouTube. */
+const online=location.protocol.startsWith('http');
+const clipData={1:['8JoOpx6VwHk','The first glance'],2:['yClVlc_niac','The first meeting']};
+const MUSIC='rC95MEenIxA';let volume=25;
+let music=null,musicWanted=true,musicStarted=false,scenePlayer=null;
+const $=id=>document.getElementById(id);
+function musicPlay(on){if(!music||!music.playVideo)return;if(on){music.setVolume(volume);music.playVideo();musicStarted=true;}else music.pauseVideo();}
+function showClip(n){
+  const [id,title]=clipData[n];
+  document.querySelectorAll('#clips .chip').forEach(b=>b.classList.toggle('on',b.dataset.clip==n));
+  if(online){
+    $('video').innerHTML=`<iframe id="sceneframe" src="https://www.youtube.com/embed/${id}?hl=en&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" title="Romeo + Juliet (1996) – ${title}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    hookScene();
+  }else $('video').innerHTML=`<a class="poster" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><img src="img/video-${n}.jpg" alt="Romeo + Juliet (1996) – ${title}"><span class="play">▶</span><span class="plabel">Watch “${title}” on YouTube</span></a>`;
+}
+/* the music stops while a film clip is playing and comes back afterwards */
+function hookScene(){
+  if(!(window.YT&&YT.Player)||!$('sceneframe'))return;
+  scenePlayer=new YT.Player('sceneframe',{events:{onStateChange:e=>{
+    if(e.data===1)musicPlay(false);
+    else if((e.data===2||e.data===0)&&musicWanted)musicPlay(true);}}});
+}
+document.querySelectorAll('#clips .chip').forEach(b=>b.onclick=()=>{showClip(b.dataset.clip);if(musicWanted&&musicStarted)musicPlay(true);});
+if(online){
+  window.onYouTubeIframeAPIReady=()=>{
+    music=new YT.Player('mplayer',{videoId:MUSIC,host:'https://www.youtube.com',playerVars:{loop:1,playlist:MUSIC,controls:0,hl:'en',playsinline:1},
+      events:{onReady:()=>music.setVolume(volume),onStateChange:e=>{$('mbtn').textContent=e.data===1||e.data===3?'⏸':'▶';}}});
+    hookScene();
+  };
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+  $('mbtn').onclick=e=>{e.stopPropagation();const playing=music&&music.getPlayerState&&music.getPlayerState()===1;musicWanted=!playing;musicPlay(musicWanted);};
+  $('mstop').onclick=()=>{musicWanted=false;if(music&&music.stopVideo)music.stopVideo();$('mbtn').textContent='▶';};
+  const setVol=v=>{volume=Math.max(0,Math.min(100,v));$('vol').value=volume;if(music&&music.setVolume)music.setVolume(volume);};
+  $('vol').oninput=e=>setVol(+e.target.value);
+  $('vdown').onclick=()=>setVol(volume-10);$('vup').onclick=()=>setVol(volume+10);
+  /* browsers block sound until the visitor clicks: the first click on the page starts the music */
+  document.addEventListener('click',()=>{if(musicWanted&&!musicStarted)musicPlay(true);});
+}else{
+  $('mplayer').remove();$('mstop').remove();document.querySelector('.music .vol').remove();
+  $('mbtn').outerHTML='<a href="https://www.youtube.com/watch?v='+MUSIC+'" target="_blank" rel="noopener">▶</a>';
+}
+
+$('mfold').onclick=()=>{const m=document.querySelector('.music').classList.toggle('min');document.body.classList.toggle('mini',m);$('mfold').textContent=m?'♫':'▾';};
+
+/* ---------- pages ---------- */
+const pages=[['home','Menu'],['plot','Plot'],['characters','Characters'],['cast','Full cast'],['scene','The scene'],['verona','Verona'],['gallery','Gallery'],['quote','Quote'],['group','Our group']];
+function showPage(){
+  let i=pages.findIndex(p=>p[0]===location.hash.slice(1));if(i<0)i=0;
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===pages[i][0]));
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pages[i][0]));
+  const prev=pages[i-1],next=pages[i+1];
+  $('pager').innerHTML=i===0?'':`<a class="btn ghost" href="#${prev[0]}">← ${prev[1]}</a>`+(next?`<a class="btn primary" href="#${next[0]}">${next[1]} →</a>`:'<a class="btn primary" href="#home">Back to menu</a>');
+  if(scenePlayer&&scenePlayer.pauseVideo&&pages[i][0]!=='scene'&&scenePlayer.getPlayerState&&scenePlayer.getPlayerState()===1)scenePlayer.pauseVideo();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',showPage);
+
+/* ---------- acts ---------- */
+document.querySelectorAll('.act-tab').forEach(b=>b.onclick=()=>{
+  const n=b.dataset.act;
+  document.querySelectorAll('.act-tab').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.act-panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===n));
+  document.getElementById('tension').style.width=(n*20)+'%';
+});
+
+/* ---------- characters ---------- */
+const chars=[
+ {id:'romeo',name:'Romeo',h:'m',role:'Son of the Montagues. Impulsive and romantic: switches from Rosaline to Juliet in one night, kills Tybalt to avenge Mercutio and drinks poison believing Juliet dead.',bonds:['juliet','mercutio','benvolio','friar','tybalt']},
+ {id:'juliet',name:'Juliet',h:'c',role:'Daughter of the Capulets, almost 14. She grows the most: from obedient child to a woman who defies her father and chooses death to stay faithful.',bonds:['romeo','nurse','friar','tybalt','paris','capulet']},
+ {id:'mercutio',name:'Mercutio',h:'n',role:'Kinsman of the Prince and Romeo\'s friend. Witty and brilliant. His death (III.1) is the turn that makes the story a tragedy.',bonds:['romeo','tybalt','benvolio']},
+ {id:'tybalt',name:'Tybalt',h:'c',role:'Juliet\'s cousin, the “prince of cats”. He embodies the feud: he kills Mercutio and is killed by Romeo.',bonds:['juliet','mercutio','romeo','capulet']},
+ {id:'friar',name:'Friar Laurence',h:'n',role:'Romeo\'s confessor. Marries them hoping for peace, invents the potion: his good intentions bring catastrophe.',bonds:['romeo','juliet']},
+ {id:'nurse',name:'The Nurse',h:'c',role:'She raised Juliet; comic and affectionate. She carries messages, but in III.5 advises her to marry Paris and loses her trust.',bonds:['juliet','romeo']},
+ {id:'benvolio',name:'Benvolio',h:'m',role:'Romeo\'s cousin, the peacemaker (“good-will”). Takes Romeo to the feast and reports the duel to the Prince.',bonds:['romeo','mercutio']},
+ {id:'paris',name:'Paris',h:'n',role:'Nobleman, kinsman of the Prince, the suitor chosen by Juliet\'s parents. Killed by Romeo at the tomb.',bonds:['juliet','capulet','romeo']},
+ {id:'capulet',name:'Lord & Lady Capulet',h:'c',role:'Juliet\'s parents. Her father forces the match with Paris and threatens to disown her: the authority that pushes her to the desperate plan.',bonds:['juliet','tybalt','paris','montague']},
+ {id:'montague',name:'Lord & Lady Montague',h:'m',role:'Romeo\'s parents. Lady Montague dies of grief at his exile. In the end his father makes peace with Capulet.',bonds:['romeo','benvolio','capulet']},
+ {id:'prince',name:'Escalus',h:'n',role:'Prince of Verona, the law. Threatens death, banishes Romeo and closes the tragedy: “All are punish\'d”.',bonds:['mercutio','paris','romeo']}
+];
+const pics={
+ romeo:['Leonardo DiCaprio','center 20%'],juliet:['Claire Danes','center 20%'],mercutio:['Harold Perrineau','center'],
+ tybalt:['John Leguizamo','center'],friar:['Pete Postlethwaite','center'],nurse:['Miriam Margolyes','center'],
+ benvolio:['Dash Mihok','center'],paris:['Paul Rudd','center'],capulet:['Paul Sorvino as Capulet','center'],
+ montague:['Christina Pickles as Lady Montague','center'],prince:['Vondie Curtis-Hall as Captain Prince','center']};
+const picFile={capulet:'capulets',montague:'montagues',prince:'escalus'};
+const houseName={m:'Montague',c:'Capulet',n:'Neutral / Verona'};
+const houseCol={m:'var(--mont)',c:'var(--capu)',n:'var(--neut)'};
+const nm=c=>c.name;
+let filter='all',selected=null;
+function renderChars(){
+  const box=document.getElementById('chars');box.innerHTML='';
+  const sel=chars.find(c=>c.id===selected);
+  chars.forEach(c=>{
+    const d=document.createElement('div');d.className='char';d.style.setProperty('--h',houseCol[c.h]);
+    if(filter!=='all'&&c.h!==filter)d.classList.add('dim');
+    if(sel){ if(c.id===sel.id||sel.bonds.includes(c.id))d.classList.add('hl'); else d.classList.add('dim'); }
+    d.innerHTML=`<img class="pic" style="--p:${pics[c.id][1]}" src="img/char-${picFile[c.id]||c.id}.jpg" alt="${nm(c)}: ${pics[c.id][0]}"><div class="house">${houseName[c.h]}</div><h3>${nm(c)}</h3><p>${c.role}</p>
+      <div class="bonds">${c.bonds.map(b=>`<span class="bond">↔ ${nm(chars.find(x=>x.id===b))}</span>`).join('')}</div><p class="src">${pics[c.id][0]} · 1996 film</p>`;
+    d.onclick=()=>{selected=selected===c.id?null:c.id;renderChars();};
+    box.appendChild(d);
+  });
+}
+document.querySelectorAll('#filters .chip').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;selected=null;document.querySelectorAll('#filters .chip').forEach(x=>x.classList.toggle('on',x===b));renderChars();});
+
+/* ---------- sonnet ---------- */
+const S=[
+ ['R','If I profane with my unworthiest hand','A','Romeo apologises for taking Juliet\'s hand: touching her is like “profaning” something sacred.'],
+ ['R','This holy shrine, the gentle sin is this:','B','Juliet = a shrine. Oxymoron “gentle sin”: love is both sacred and transgressive.'],
+ ['R','My lips, two blushing pilgrims, ready stand','A','Metaphor: the lips are blushing pilgrims, shy before the saint.'],
+ ['R','To smooth that rough touch with a tender kiss.','B','First request for a kiss, disguised as an act of atonement.'],
+ ['J','Good pilgrim, you do wrong your hand too much,','C','Juliet accepts the metaphor but uses it to slow him down: the hand did nothing wrong.'],
+ ['J','Which mannerly devotion shows in this;','B','“Mannerly”: polite, proper devotion. She keeps the game within the rules.'],
+ ['J','For saints have hands that pilgrims\' hands do touch,','C','A witty counter: touching hands is enough, no kiss needed.'],
+ ['J','And palm to palm is holy palmers\' kiss.','B','Pun on palm/palmer: the pilgrims\' “kiss” is palm to palm. Yet she is already talking about kissing.'],
+ ['R','Have not saints lips, and holy palmers too?','D','Romeo insists with tight logic: saints and pilgrims have lips too.'],
+ ['J','Ay, pilgrim, lips that they must use in prayer.','E','Quick reply: lips are for praying. But this hands him his next move.'],
+ ['R','O, then, dear saint, let lips do what hands do;','D','Romeo turns the kiss into a prayer.'],
+ ['R','They pray, grant thou, lest faith turn to despair.','E','If the saint won\'t grant it, faith becomes despair: a hyperbole that foreshadows the real despair at the end.'],
+ ['J','Saints do not move, though grant for prayers\' sake.','F','Elegant consent: saints\' statues don\'t move, but they grant. She agrees without making the first move.'],
+ ['R','Then move not, while my prayer\'s effect I take.','F','Closing rhyming couplet (FF): the sonnet ends… with the kiss.'],
+ ['kiss'],
+ ['R','Thus from my lips, by yours, my sin is purged.','','The kiss “purges” sin: the religious language continues beyond the sonnet.'],
+ ['J','Then have my lips the sin that they have took.','','Juliet raises the stakes: the sin has passed to her. An invitation to a second kiss.'],
+ ['R','Sin from my lips? O trespass sweetly urged! Give me my sin again.','','They begin a new sonnet together, but the Nurse interrupts: the outside world breaks the harmony.'],
+ ['J','You kiss by th\' book.','','Ambiguous: “you kiss perfectly” or “you kiss like a textbook”? Juliet gets the last word.']
+];
+function renderSonnet(){
+  const box=document.getElementById('sonnet'),g=document.getElementById('gloss');box.innerHTML='';
+  S.forEach((s,i)=>{
+    if(s[0]==='kiss'){box.insertAdjacentHTML('beforeend',`<div class="kiss">— they kiss —</div>`);return;}
+    if(i===4||i===8||i===12)box.insertAdjacentHTML('beforeend','<div class="gap"></div>');
+    const d=document.createElement('div');d.className='ln';
+    d.innerHTML=`<span class="who ${s[0]==='R'?'r':'j'}">${s[0]==='R'?'ROMEO':'JULIET'}</span><span>${s[1]}</span><span class="rh">${s[2]}</span>`;
+    const show=()=>{box.querySelectorAll('.ln').forEach(x=>x.classList.remove('on'));d.classList.add('on');g.innerHTML=`<b style="color:var(--gold)">${s[2]?'Rhyme '+s[2]+' · ':''}</b>${s[3]}`;};
+    d.onmouseenter=show;d.onclick=show;box.appendChild(d);
+  });
+}
+
+/* ---------- gallery ---------- */
+const yt=id=>'https://www.youtube.com/watch?v='+id;
+const shots=[
+ {f:'film-aquarium.jpg',v:'8JoOpx6VwHk',c:'The aquarium: the first glance (I.5) · 1996'},
+ {f:'film-kiss.jpg',v:'yClVlc_niac',c:'The first kiss (I.5) · 1996'},
+ {f:'film-pool.jpg',v:'Oic7kJRg_F0',c:'The balcony scene, set in a pool (II.2) · 1996'},
+ {f:'film-mercutio.jpg',v:'hvXIWelPEL0',c:'Mercutio in the duel scene (III.1) · 1996'},
+ {f:'film-tomb.jpg',v:'xcSwBHs1uD4',c:'Juliet and the dying Romeo (V.3) · 1996'},
+ {f:'film-candles.jpg',v:'KJZLcsAmLbM',c:'Juliet among the candles of the tomb (V.3) · 1996'}
+];
+const city=[
+ {f:'piazza-erbe.jpg',c:'Piazza delle Erbe: a public square like the one of the brawl (I.1)'},
+ {f:'ponte-pietra.jpg',c:'Ponte Pietra, the Roman bridge over the Adige'},
+ {f:'castelvecchio.jpg',c:'The Castelvecchio bridge and its battlements'},
+ {f:'romeos-house.jpg',c:'The house traditionally called “Romeo\'s House”'},
+ {f:'juliets-tomb.jpg',c:'The crypt traditionally shown as Juliet\'s tomb (V.3)'},
+ {f:'verona-sunset.jpg',c:'Sunset over the city · photo by our group'}
+];
+function renderGallery(){
+  const fig=s=>`<figure class="shot"><img src="img/${s.f}" alt="${s.c}"><figcaption>${s.v?'▶ ':''}${s.c}</figcaption></figure>`;
+  document.getElementById('gallery').innerHTML=shots.map(s=>s.v?`<a href="${yt(s.v)}" target="_blank" rel="noopener">${fig(s)}</a>`:fig(s)).join('');
+  document.getElementById('city').innerHTML=city.map(fig).join('');
+}
+
+/* ---------- modals ---------- */
+const M={
+ verona:['Why Verona?',['Shakespeare did not invent the setting: he found it in his source, Arthur Brooke\'s poem “The Tragicall Historye of Romeus and Juliet” (1562).','Brooke\'s poem goes back to Italian stories by Matteo Bandello (1554) and Luigi da Porto (about 1530). Da Porto set the story in Verona and called the lovers Romeo and Giulietta.','For an English audience, Italy suggested passion, rich families and street feuds. A distant city also made it safer to show violent nobles and a weak ruler.','Verona is a walled city, and this matters for the plot: the enemies keep meeting in its streets, and banishment means losing everything. “There is no world without Verona walls” (III.3).','The Prologue names the city at once: “In fair Verona, where we lay our scene”. “Fair” is ironic, because the beautiful city is full of hatred.']],
+ fate:['Fate or choice?',['The Prologue speaks of “star-crossed lovers”: fate seems already written.','Romeo calls himself “fortune\'s fool” (III.1) and defies the stars (V.1).','Yet every step is a human choice: the brawl, the haste, the forced marriage, the Friar\'s plan.','Class question: who is more to blame, chance or the adults?']],
+ light:['Light and dark',['Romeo sees Juliet as light: “she doth teach the torches to burn bright”, “Juliet is the sun”.','They meet and love at night; daylight brings violence and separation (the lark in III.5).','In the tomb, Juliet still makes “this vault a feasting presence full of light”.']],
+ time:['Time and haste',['The whole story lasts about 4–5 days.','They meet Sunday night, marry Monday, exile the same day, the Paris wedding brought forward from Thursday to Wednesday.','Every acceleration takes time away from a solution: the letter is too late, Juliet wakes moments after Romeo dies.']],
+ sonnet:['What is a Shakespearean sonnet',['14 lines in iambic pentameter.','Three quatrains + a final couplet, usually ABAB CDCD EFEF GG (here the second quatrain repeats the B rhyme).','It was the classic form of love poetry. Shakespeare also uses it for the Prologue: the tragedy is “framed” by sonnets.']]
+};
+const modal=document.getElementById('modal');
+document.querySelectorAll('[data-modal]').forEach(b=>b.onclick=()=>{
+  const [title,items]=M[b.dataset.modal];
+  document.getElementById('modalBody').innerHTML=`<h3>${title}</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  modal.classList.add('on');});
+modal.onclick=e=>{if(e.target===modal||e.target.classList.contains('x'))modal.classList.remove('on');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on');});
+
+/* ---------- group card ---------- */
+function renderDue(){
+  const now=new Date(),y=now.getMonth()===11&&now.getDate()>14?now.getFullYear()+1:now.getFullYear();
+  const days=Math.ceil((new Date(y,11,14)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const lbl=days===0?'Due today!':days===1?'Due tomorrow · 14 Dec':`Due 14 Dec · ${days} days`;
+  document.getElementById('due').textContent='📅 '+lbl;
+}
+
+/* ---------- full cast ---------- */
+const cast=[
+ {h:'var(--mont)',t:'House of Montague',p:[
+  ['Romeo','Montague\'s son, the impulsive, passionate hero.'],
+  ['Montague','Romeo\'s father, head of the house; makes peace with Capulet at the end.'],
+  ['Lady Montague','Romeo\'s mother; dies of grief at his exile.'],
+  ['Benvolio','Romeo\'s cousin, a peacemaker who tries to stop the fights.'],
+  ['Balthasar','Romeo\'s servant; brings him the news of Juliet\'s “death” in Mantua.'],
+  ['Abram','Montague servant caught up in the opening brawl.']]},
+ {h:'var(--capu)',t:'House of Capulet',p:[
+  ['Juliet','Capulet\'s daughter, almost 14; brave and determined.'],
+  ['Capulet','Juliet\'s father; forces the marriage to Paris.'],
+  ['Lady Capulet','Juliet\'s mother, cold and distant; wants revenge for Tybalt.'],
+  ['Tybalt','Juliet\'s cousin, a skilled, hate-filled swordsman.'],
+  ['The Nurse','Juliet\'s nurse and confidante, talkative and comic.'],
+  ['Old Capulet','Capulet\'s elderly cousin, reminiscing at the feast.'],
+  ['Sampson & Gregory','Servants who start the first-act brawl.'],
+  ['Peter','The Nurse\'s servant, illiterate and comic.'],
+  ['Rosaline','Capulet\'s niece, Romeo\'s first love; mentioned but never on stage.']]},
+ {h:'var(--neut)',t:'Verona and beyond the houses',p:[
+  ['Escalus','Prince of Verona, the voice of law and order.'],
+  ['Mercutio','Prince\'s kinsman and Romeo\'s friend; witty, dies in III.1.'],
+  ['Paris','Young count, Prince\'s kinsman, Juliet\'s intended husband.'],
+  ['Paris\'s Page','Goes with Paris to the tomb and calls the watch.'],
+  ['Friar Laurence','Franciscan skilled in herbs; marries them and makes the potion.'],
+  ['Friar John','Meant to carry the letter to Romeo, stopped by the plague.'],
+  ['The Apothecary','Poor Mantuan druggist who sells Romeo the poison.'],
+  ['The Chorus','Speaks the Prologue as a sonnet and announces the ending.'],
+  ['Watchmen, citizens, musicians','The people of Verona, witnesses to the feud.']]}
+];
+function renderCast(){
+  document.getElementById('cast-list').innerHTML=cast.map(g=>`<div class="cast-col" style="--h:${g.h}"><h3>${g.t}</h3><dl>${
+    g.p.map(([n,d])=>`<dt>${n}</dt><dd>${d}</dd>`).join('')}</dl></div>`).join('');
+}
+
+function renderAll(){renderCast();renderChars();renderSonnet();renderGallery();renderDue();}
+renderAll();showClip(2);showPage();
+</script>
+
+<!-- link back to the shared entrance page -->
+<a href="../" aria-label="Back to all the plays" style="all:unset;position:fixed;left:14px;bottom:14px;z-index:2147483000;box-sizing:border-box;padding:10px 16px;border-radius:99px;background:rgba(12,12,14,.88);color:#fff;border:1px solid rgba(255,255,255,.35);font:600 14px/1.2 system-ui,sans-serif;cursor:pointer">← All plays</a>
+</body>
+</html>
