@@ -74,6 +74,17 @@ h2{font-size:clamp(2.8rem,9vw,4.6rem);line-height:1.02;margin:0 0 1.2rem}
 .thumb b{width:4rem;height:4rem;border-radius:50%;border:2px solid var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.4rem;padding-left:.2rem}
 .vid .card{border-radius:0 0 1rem 1rem;border-top:0}
 .vid h3{font-size:1.7rem;margin:0 0 .4rem}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,21rem);gap:2.5rem;align-items:center}
+.hero-poster{margin:0;border-radius:1.2rem;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);border:1px solid var(--line)}
+.hero-poster img{display:block;width:100%;height:auto}
+.hero-poster figcaption{font-size:.8rem;color:var(--mut);padding:.6rem .9rem;background:var(--panel)}
+@media (max-width:760px){.hero .w{grid-template-columns:1fr}.hero-poster{max-width:20rem}}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:1rem 1rem 0 0;background:#000}
+.still{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;overflow:hidden}
+.still img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.still figcaption{padding:.8rem 1rem;font-size:.9rem}
+.still figcaption b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;font-weight:500}
+.still small{color:var(--mut)}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
 .slot{position:relative;display:block;aspect-ratio:4/3;background:var(--panel);border:1px dashed var(--mut);border-radius:1rem;overflow:hidden;cursor:pointer}
 .slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
@@ -94,11 +105,14 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
 <nav class="links" aria-label="Sections"><a href="#plot">Plot · 5 Acts</a><a href="#chars">Characters</a><a href="#extract">Extract</a><a href="#film">Film</a><a href="#quote">Quote</a></nav></div></header>
 
 <section class="hero"><div class="w">
+<div>
 <div class="tags"><span>Tragedy</span><span>Scotland · c. 1606 · Five acts</span></div>
 <p class="q serif">“Fair is foul, and foul is fair.”</p>
 <h1 class="serif">Macbeth</h1>
 <p class="lead">A soldier is told he will be king. He believes the prophecy and then makes it true, by murder. Shakespeare’s shortest tragedy is also his darkest: ambition, guilt and the supernatural, told at a speed that leaves no room to breathe.</p>
 <a class="btn fill" href="#plot">Follow the plot in five acts</a><a class="btn" href="#extract">Read the Act 1 soliloquy</a>
+</div>
+<figure class="hero-poster"><img src="img/macbeth-poster.jpg" alt="Poster of Macbeth (2015) with Michael Fassbender"><figcaption>Macbeth (2015), dir. Justin Kurzel</figcaption></figure>
 </div></section>
 <div class="strip">
 <div><div class="eyebrow">The question</div>If you could know the future, would you still choose it?</div>
@@ -140,19 +154,20 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
 <section class="sec" id="film"><div class="w">
 <div class="eyebrow">04 — Video extracts from the films</div>
 <h2 class="serif">Watch the persuasion<br>and the dagger.</h2>
-<p class="intro">The focus film is Justin Kurzel’s Macbeth (2015), with Michael Fassbender and Marion Cotillard, compared with Joel Coen’s The Tragedy of Macbeth (2021), with Denzel Washington and Frances McDormand. The clips open on YouTube.</p>
+<p class="intro">The focus film is Justin Kurzel’s Macbeth (2015), with Michael Fassbender and Marion Cotillard, compared with Joel Coen’s The Tragedy of Macbeth (2021), with Denzel Washington and Frances McDormand. Press play to watch each clip here on the page.</p>
 <div class="vids">
-<a class="vid" href="https://www.youtube.com/results?search_query=Macbeth+2015+Fassbender+if+it+were+done+scene" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Kurzel, 2015</div><h3>The soliloquy and the plot</h3>Macbeth is tormented as he weighs the murder. Lady Macbeth shames him into it.</div></a>
-<a class="vid" href="https://www.youtube.com/results?search_query=Tragedy+of+Macbeth+2021+Lady+Macbeth+persuades+screw+your+courage" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Coen, 2021</div><h3>Lady Macbeth’s persuasion</h3>Macbeth says he will go no further. She challenges his resolve until he agrees.</div></a>
-<a class="vid" href="https://www.youtube.com/results?search_query=Macbeth+2015+Kurzel+tomorrow+and+tomorrow+scene" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Kurzel, 2015</div><h3>“Tomorrow, and tomorrow”</h3>The speech after the queen’s death. Watch the pauses and the light.</div></a>
+<a class="vid" data-video="" href="https://www.youtube.com/results?search_query=Macbeth+2015+Fassbender+if+it+were+done+scene" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Kurzel, 2015</div><h3>The soliloquy and the plot</h3>Macbeth is tormented as he weighs the murder. Lady Macbeth shames him into it.</div></a>
+<a class="vid" data-video="" href="https://www.youtube.com/results?search_query=Tragedy+of+Macbeth+2021+Lady+Macbeth+persuades+screw+your+courage" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Coen, 2021</div><h3>Lady Macbeth’s persuasion</h3>Macbeth says he will go no further. She challenges his resolve until he agrees.</div></a>
+<a class="vid" data-video="" href="https://www.youtube.com/results?search_query=Macbeth+2015+Kurzel+tomorrow+and+tomorrow+scene" target="_blank" rel="noopener noreferrer"><div class="thumb"><b>▶</b></div><div class="card"><div class="eyebrow">Kurzel, 2015</div><h3>“Tomorrow, and tomorrow”</h3>The speech after the queen’s death. Watch the pauses and the light.</div></a>
 </div>
-<h3 class="serif" style="font-size:2rem;margin:2.5rem 0 .3rem">Images from the film</h3>
-<p class="intro" style="margin:0">Tap a frame to add a still from your device. It stays only in your browser tab.</p>
+<h3 class="serif" style="font-size:2rem;margin:2.5rem 0 .3rem">Three key images</h3>
+<p class="intro" style="margin:0">How artists of the past imagined three moments of the play.</p>
 <div class="stills">
-<label class="slot"><input type="file" accept="image/*"><img alt=""><span>Add a still: the witches</span></label>
-<label class="slot"><input type="file" accept="image/*"><img alt=""><span>Add a still: Lady Macbeth</span></label>
-<label class="slot"><input type="file" accept="image/*"><img alt=""><span>Add a still: the final duel</span></label>
+<figure class="still"><img src="img/witches.jpg" alt="Painting of the three witches pointing, by Henry Fuseli" style="object-position:center 40%"><figcaption><b>The three witches</b>“Fair is foul, and foul is fair.” <small>· Henry Fuseli, <i>The Three Witches</i>, 1783</small></figcaption></figure>
+<figure class="still"><img src="img/lady-macbeth.jpg" alt="Painting of Lady Macbeth holding the crown above her head, by John Singer Sargent" style="object-position:center 18%"><figcaption><b>Lady Macbeth</b>She lifts the crown: ambition made visible. <small>· John Singer Sargent, <i>Ellen Terry as Lady Macbeth</i>, 1889</small></figcaption></figure>
+<figure class="still"><img src="img/final-duel.jpg" alt="Engraving of Macbeth and Macduff fighting with sword and shield" style="object-position:center 70%"><figcaption><b>The final duel</b>Macbeth and Macduff, sword and shield (Act 5, Scene 8). <small>· Richard Corbould, engraving, 1827</small></figcaption></figure>
 </div>
+<p class="intro" style="margin:.8rem 0 0;font-size:.8rem">Images: public domain, via Wikimedia Commons.</p>
 </div></section>
 
 <section class="sec" id="quote"><div class="w">
@@ -205,10 +220,12 @@ function note(i){
 }
 L.forEach(function(t,i){var b=document.createElement('button');b.className='ln'+(N[i+1]?' n':'');b.setAttribute('aria-pressed','false');b.innerHTML='<i>'+(i+1)+'</i><span>'+t+'</span>';b.onclick=function(){note(i)};ln.appendChild(b)});
 note(-1);
-document.querySelectorAll('.slot input').forEach(function(inp){inp.addEventListener('change',function(){
- var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();
- r.onload=function(){var m=inp.parentNode.querySelector('img'),s=inp.parentNode.querySelector('span');m.src=r.result;m.alt=s.textContent.replace('Add a still: ','Film still: ');m.style.display='block';s.style.display='none'};
- r.readAsDataURL(f)})});
+/* videos: a card with a YouTube ID in data-video plays the clip inside the page */
+document.querySelectorAll('.vid[data-video]').forEach(function(a){
+ var id=a.getAttribute('data-video').trim();if(!id)return;
+ var d=document.createElement('div');d.className='vid';
+ d.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'" title="'+a.querySelector('h3').textContent+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+ d.appendChild(a.querySelector('.card'));a.replaceWith(d)});
 </script>
 
 <!-- link back to the shared entrance page -->

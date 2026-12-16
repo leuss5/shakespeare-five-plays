@@ -213,6 +213,16 @@
   .role span:first-child{color:var(--muted)}
   .credits{max-width:760px;margin:34px auto 0;color:var(--muted);font-size:.85rem} .credits h3{color:var(--ink);margin-bottom:8px} .credits li{margin:0 0 6px 18px}
   .sub{font-size:1.5rem;margin-top:40px}
+  .form-badge{margin-top:22px;background:linear-gradient(135deg,rgba(255,200,87,.16),rgba(155,107,255,.14));border:1px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:.95rem;color:var(--ink)}
+  .form-badge span{display:inline-block;margin-right:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .ctx-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-top:28px;align-items:start}
+  .ctx-side{display:grid;gap:16px}
+  .passage{background:linear-gradient(160deg,#2b2050,#1d1638);border-radius:var(--r);padding:24px 26px;font-family:"Playfair Display",serif;font-size:1.02rem;line-height:1.7}
+  .passage p{margin-bottom:12px}
+  .passage .who{display:block;font-family:Inter,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.1em}
+  .passage i{color:var(--gold)}
+  .plotlink p{margin-bottom:8px}
+  @media(max-width:820px){.ctx-grid{grid-template-columns:1fr}}
   .gallery a{color:inherit}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 0 50px}
 </style>
@@ -226,8 +236,8 @@
       <a href="#home">Menu</a>
       <a href="#plot">Plot</a>
       <a href="#characters">Characters</a>
-      <a href="#cast">Full cast</a>
-      <a href="#scene">The scene</a>
+      <a href="#context">The context</a>
+      <a href="#film">The film</a>
       <a href="#verona">Verona</a>
       <a href="#gallery">Gallery</a>
       <a href="#quote">Quote</a>
@@ -259,8 +269,8 @@
     <div class="menu" style="margin-top:22px">
       <a class="mcard" href="#plot"><img src="img/film-kiss.jpg" alt=""><b>Plot</b><small>The five acts, step by step</small></a>
       <a class="mcard" href="#characters"><img src="img/char-juliet.jpg" alt=""><b>Characters</b><small>Who they are and how they are linked</small></a>
-      <a class="mcard" href="#cast"><img src="img/film-party.jpg" alt=""><b>Full cast</b><small>Every character, house by house</small></a>
-      <a class="mcard" href="#scene"><img src="img/film-aquarium.jpg" alt=""><b>The scene</b><small>Video, text and analysis of I.5</small></a>
+      <a class="mcard" href="#context"><img src="img/juliets-house.jpg" alt="" style="--p:center 30%"><b>The context</b><small>Our textbook extract (II.2) and its analysis</small></a>
+      <a class="mcard" href="#film"><img src="img/film-aquarium.jpg" alt=""><b>The film</b><small>Baz Luhrmann (1996): the first meeting, I.5</small></a>
       <a class="mcard" href="#verona"><img src="img/juliets-house.jpg" alt="" style="--p:center 35%"><b>Verona</b><small>Our photos of the city</small></a>
       <a class="mcard" href="#gallery"><img src="img/film-pool.jpg" alt=""><b>Gallery</b><small>Images from the film and the city</small></a>
       <a class="mcard" href="#quote"><img src="img/film-candles.jpg" alt=""><b>Quote</b><small>A memorable line</small></a>
@@ -405,26 +415,76 @@
 
 </div>
 
-<div class="view" data-view="cast">
-<!-- FULL CAST -->
+<div class="view" data-view="context">
+<!-- THE CONTEXT: the extract from our textbook -->
 <section>
   <div class="wrap">
-    <div class="kicker">Dramatis personae</div>
-    <h2>All the characters</h2>
-    <p class="lead">The complete list, grouped by house, one line each.</p>
-    <div class="cast" id="cast-list"></div>
+    <div class="kicker">The extract in our textbook · Act II, Scene 2 (labelled Act II, Scene 1 in the book)</div>
+    <h2>“Wherefore art thou Romeo?”</h2>
+    <p class="lead">William Shakespeare, <i>Romeo and Juliet</i> (c. 1595). The passage is in the unit <i>Changing family relationships</i>: from the very first line it shows the clash between <b>family loyalty and social identity</b> on one side and <b>personal choice</b> on the other. (Most editions call it Act II, Scene 2; our book labels it Act II, Scene 1.)</p>
+    <div class="form-badge"><span>Prose or poetry?</span><b>Poetry (verse)</b> · The extract is written in <b>blank verse</b>: unrhymed lines of iambic pentameter (about ten syllables, five stresses), the verse Shakespeare uses for noble characters and strong emotions.</div>
+
+    <div class="ctx-grid">
+      <div class="passage">
+        <p><span class="who j">JULIET</span>O Romeo, Romeo! wherefore art thou Romeo?<br>Deny thy father and refuse thy name;<br>Or, if thou wilt not, be but sworn my love,<br>And I'll no longer be a Capulet.</p>
+        <p><span class="who r">ROMEO</span><i>[Aside]</i> Shall I hear more, or shall I speak at this?</p>
+        <p><span class="who j">JULIET</span>'Tis but thy name that is my enemy;<br>Thou art thyself, though not a Montague.<br>What's Montague? it is nor hand, nor foot,<br>Nor arm, nor face, nor any other part<br>Belonging to a man. O, be some other name!<br>What's in a name? that which we call a rose<br>By any other word would smell as sweet;<br>So Romeo would, were he not Romeo call'd,<br>Retain that dear perfection which he owes<br>Without that title. Romeo, doff thy name,<br>And for that name which is no part of thee<br>Take all myself.</p>
+        <p><span class="who r">ROMEO</span>I take thee at thy word:<br>Call me but love, and I'll be new baptized;<br>Henceforth I never will be Romeo.</p>
+        <p><span class="who j">JULIET</span>What man art thou that thus bescreen'd in night<br>So stumblest on my counsel?</p>
+        <p><span class="who r">ROMEO</span>By a name<br>I know not how to tell thee who I am:<br>My name, dear saint, is hateful to myself,<br>Because it is an enemy to thee;<br>Had I it written, I would tear the word.</p>
+      </div>
+      <div class="ctx-side">
+        <div class="an"><div class="ic">🌙</div><h3>Where and when</h3><p>Night, in the Capulets' garden, just after the ball. Romeo and Juliet are falling in love before they have really faced the consequences of their rival families, the <b>Montagues</b> and the <b>Capulets</b>.</p></div>
+        <div class="an"><div class="ic">❓</div><h3>“Wherefore” = why</h3><p>“Wherefore” means <b>why</b>, not “where”. Juliet asks why Romeo has to be a Montague, her family's enemy.</p></div>
+        <div class="an"><div class="ic">📖</div><h3>Key words</h3><p><b>deny</b> reject, refuse · <b>retain</b> keep · <b>doff</b> take off, like clothes · <b>henceforth</b> from now on · <b>bescreened</b> hidden from view · <b>counsel</b> private thoughts, secret plans</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub">1. Dramatic context and characters</h3>
+    <div class="analysis">
+      <div class="an"><div class="ic">💭</div><h3>Juliet's soliloquy</h3><p>Unaware that Romeo is hidden below, Juliet thinks aloud as she tries to make sense of an impossible love. Her question <i>“Wherefore art thou Romeo?”</i> asks why he has to be a Montague.</p></div>
+      <div class="an"><div class="ic">🤫</div><h3>Romeo's aside</h3><p>The stage direction <i>[Aside]</i> shows that Romeo speaks to the audience (or to himself) and Juliet cannot hear him. This creates <b>dramatic irony</b>: the audience knows he is there, while Juliet believes she is alone.</p></div>
+      <div class="an"><div class="ic">🔁</div><h3>From monologue to dialogue</h3><p>When Romeo takes her at her word and offers to drop his name, Juliet realises she has been overheard (<i>“bescreened in night”</i>, <i>“stumblest on my counsel”</i>). Romeo rejects the label that divides them: if his name were written down, he would tear it up.</p></div>
+    </div>
+
+    <h3 class="sub">2. Themes: identity, language and social conventions</h3>
+    <div class="analysis">
+      <div class="an"><div class="ic">🏷️</div><h3>Names as social constructs</h3><p>For Juliet, “Montague” is a hostile label, not a physical or essential part of Romeo (<i>“nor hand, nor foot, / Nor arm, nor face…”</i>). The family name stands for inherited feuds, honour and hatred, not for the person.</p></div>
+      <div class="an"><div class="ic">🪞</div><h3>The real self vs the social role</h3><p>Juliet separates <i>“thyself”</i> (the real Romeo) from <i>“that title”</i> (the name he carries). It is a bold, almost modern idea: a person's worth lies in their character, not in their family.</p></div>
+      <div class="an"><div class="ic">✒️</div><h3>The power of words</h3><p>Romeo treats a new name almost like a ritual (<i>“new baptized”</i>, <i>“tear the word”</i>). Getting rid of the name feels like escaping a sentence already passed on their love.</p></div>
+    </div>
+
+    <h3 class="sub">3. Style and Shakespeare's language</h3>
+    <div class="analysis">
+      <div class="an"><div class="ic">🌹</div><h3>The rose metaphor</h3><p><i>“That which we call a rose / By any other word would smell as sweet.”</i> The scent (the essence) stays the same whatever the label: changing a name does not change what something is.</p></div>
+      <div class="an"><div class="ic">🔂</div><h3>Repetition: “nor… nor…”</h3><p><i>“It is nor hand, nor foot, / Nor arm, nor face, nor any other part / Belonging to a man.”</i> The list (enumeration) and the repeated <i>nor</i> (anaphora, polysyndeton) hammer home that a name is outside the living person.</p></div>
+      <div class="an"><div class="ic">⚔️</div><h3>Antithesis</h3><p>Opposite ideas collide in the same speech: love and hatred, <i>“my enemy”</i> and <i>“dear saint”</i>, a name <i>“hateful to myself”</i>.</p></div>
+      <div class="an"><div class="ic">📜</div><h3>Early Modern English</h3><p><b>thou</b> (you, subject), <b>thee</b> (you, object), <b>thy</b> (your); verbs in <b>-est / -st</b> (<i>stumblest</i>, <i>art</i>) and <b>wilt</b> (will). Inverted word order such as <i>“were he not Romeo called”</i> (if he were not called Romeo) and <i>“Had I it written”</i> (if I had it written) keeps the rhythm of the verse and adds emphasis.</p></div>
+    </div>
+
+    <div class="plotlink">
+      <h3>4. A critical angle: logic vs impulse</h3>
+      <p>It is easy to see Juliet as purely impulsive and Romeo as purely romantic. In this extract, however, <b>Juliet builds a clear, almost logical argument</b>:</p>
+      <ol>
+        <li>she identifies the problem (Romeo is a Montague);</li>
+        <li>she isolates the cause: only the name;</li>
+        <li>she tests it with a concrete comparison: the rose;</li>
+        <li>she reaches a conclusion: <i>“Take all myself.”</i></li>
+      </ol>
+      <p>Romeo reacts more emotionally and at once, seizing on her words.</p>
+    </div>
   </div>
 </section>
 
 </div>
 
-<div class="view" data-view="scene">
+<div class="view" data-view="film">
 <!-- SCENE ANALYSIS -->
 <section style="background:var(--bg2)">
   <div class="wrap">
-    <div class="kicker">Act I, scene 5 · The Capulet feast</div>
+    <div class="kicker">The film · Romeo + Juliet, dir. Baz Luhrmann (1996) · Act I, scene 5</div>
     <h2>The first meeting: a sonnet for two voices</h2>
-    <p class="lead">Two short clips from Baz Luhrmann's film (1996) show the first glance and the first meeting. We use them as a window on the scene: the focus is Shakespeare's text and its role in the plot.</p>
+    <p class="lead">Two short clips from Baz Luhrmann's film (1996) show the first glance and the first meeting at the Capulet feast. The film keeps Shakespeare's original words: here the lovers speak in <b>poetry (verse)</b>, and their first 14 lines together form a <b>sonnet</b>.</p>
 
     <div class="scene-grid">
       <div>
@@ -527,7 +587,6 @@
         <button class="btn ghost" data-modal="fate">✨ Fate or choice?</button>
         <button class="btn ghost" data-modal="light">🌙 Light and dark</button>
         <button class="btn ghost" data-modal="time">⏳ Time and haste</button>
-        <button class="btn ghost" data-modal="sonnet">📜 What is a sonnet</button>
         <button class="btn ghost" data-modal="verona">🏛️ Why Verona?</button>
       </div>
     </div>
@@ -651,14 +710,14 @@ if(online){
 $('mfold').onclick=()=>{const m=document.querySelector('.music').classList.toggle('min');document.body.classList.toggle('mini',m);$('mfold').textContent=m?'♫':'▾';};
 
 /* ---------- pages ---------- */
-const pages=[['home','Menu'],['plot','Plot'],['characters','Characters'],['cast','Full cast'],['scene','The scene'],['verona','Verona'],['gallery','Gallery'],['quote','Quote'],['group','Our group']];
+const pages=[['home','Menu'],['plot','Plot'],['characters','Characters'],['context','The context'],['film','The film'],['verona','Verona'],['gallery','Gallery'],['quote','Quote'],['group','Our group']];
 function showPage(){
   let i=pages.findIndex(p=>p[0]===location.hash.slice(1));if(i<0)i=0;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.dataset.view===pages[i][0]));
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+pages[i][0]));
   const prev=pages[i-1],next=pages[i+1];
   $('pager').innerHTML=i===0?'':`<a class="btn ghost" href="#${prev[0]}">← ${prev[1]}</a>`+(next?`<a class="btn primary" href="#${next[0]}">${next[1]} →</a>`:'<a class="btn primary" href="#home">Back to menu</a>');
-  if(scenePlayer&&scenePlayer.pauseVideo&&pages[i][0]!=='scene'&&scenePlayer.getPlayerState&&scenePlayer.getPlayerState()===1)scenePlayer.pauseVideo();
+  if(scenePlayer&&scenePlayer.pauseVideo&&pages[i][0]!=='film'&&scenePlayer.getPlayerState&&scenePlayer.getPlayerState()===1)scenePlayer.pauseVideo();
   window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',showPage);
@@ -775,7 +834,6 @@ const M={
  fate:['Fate or choice?',['The Prologue speaks of “star-crossed lovers”: fate seems already written.','Romeo calls himself “fortune\'s fool” (III.1) and defies the stars (V.1).','Yet every step is a human choice: the brawl, the haste, the forced marriage, the Friar\'s plan.','Class question: who is more to blame, chance or the adults?']],
  light:['Light and dark',['Romeo sees Juliet as light: “she doth teach the torches to burn bright”, “Juliet is the sun”.','They meet and love at night; daylight brings violence and separation (the lark in III.5).','In the tomb, Juliet still makes “this vault a feasting presence full of light”.']],
  time:['Time and haste',['The whole story lasts about 4–5 days.','They meet Sunday night, marry Monday, exile the same day, the Paris wedding brought forward from Thursday to Wednesday.','Every acceleration takes time away from a solution: the letter is too late, Juliet wakes moments after Romeo dies.']],
- sonnet:['What is a Shakespearean sonnet',['14 lines in iambic pentameter.','Three quatrains + a final couplet, usually ABAB CDCD EFEF GG (here the second quatrain repeats the B rhyme).','It was the classic form of love poetry. Shakespeare also uses it for the Prologue: the tragedy is “framed” by sonnets.']]
 };
 const modal=document.getElementById('modal');
 document.querySelectorAll('[data-modal]').forEach(b=>b.onclick=()=>{
@@ -828,7 +886,7 @@ function renderCast(){
     g.p.map(([n,d])=>`<dt>${n}</dt><dd>${d}</dd>`).join('')}</dl></div>`).join('');
 }
 
-function renderAll(){renderCast();renderChars();renderSonnet();renderGallery();renderDue();}
+function renderAll(){renderChars();renderSonnet();renderGallery();renderDue();}
 renderAll();showClip(2);showPage();
 </script>
 
